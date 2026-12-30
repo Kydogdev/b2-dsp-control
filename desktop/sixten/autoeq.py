@@ -429,9 +429,14 @@ def _prune(g, raw, tgt, w, bands: list[list[float]], min_gain_db: float = 0.1, m
 
 
 def to_bands31(bands: list[dict], freqs_default: list[int]) -> list[dict]:
-    """Fill a channel's 31 bands: fitted filters first, the rest flat at their default centres."""
-    out = [{"freq": b["freq"], "gain_db": b["gain_db"], "q": b["q"]} for b in bands]
-    used = len(out)
-    for i in range(used, BANDS):
-        out.append({"freq": freqs_default[i], "gain_db": 0.0, "q": 4.32})
+    """Place fitted filters into their nearest 1/3-octave slots, keeping all 31 bands sorted by frequency."""
+    out = [{"freq": f, "gain_db": 0.0, "q": 4.32} for f in freqs_default[:BANDS]]
+    used = [False] * BANDS
+    for b in sorted(bands[:BANDS], key=lambda x: x["freq"]):
+        lf = math.log(max(F_MIN, b["freq"]))
+        best = min((i for i in range(BANDS) if not used[i]),
+                   key=lambda i: abs(math.log(freqs_default[i]) - lf))
+        used[best] = True
+        out[best] = {"freq": b["freq"], "gain_db": b["gain_db"], "q": b["q"]}
+    out.sort(key=lambda x: x["freq"])
     return out

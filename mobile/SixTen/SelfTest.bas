@@ -589,11 +589,18 @@ Private Sub TestRew
 	Dim e3 As String = r3.Get("error")
 	Check("REW: more than 31 filters is an error", ok3 = False And e3.Contains("32 filters"), e3)
 	Dim full As List = EqMath.FillBands(bands)
-	Dim b4 As EqBand = full.Get(4)
-	Dim b30 As EqBand = full.Get(30)
 	Dim b0 As EqBand = full.Get(0)
-	Check("Use these filters: 31 bands, filters first, the rest flat at the default centres Q 4.32", full.Size = 31 And b0.Freq = 64 _
-		And b4.Freq = 50 And b4.GainDb = 0 And b4.Q = 4.32 And b30.Freq = 20000, b4.Freq & " " & b30.Freq)
+	Dim b5 As EqBand = full.Get(5)
+	Dim b30 As EqBand = full.Get(30)
+	Dim sortedOk As Boolean = True
+	For i = 1 To full.Size - 1
+		Dim p1 As EqBand = full.Get(i - 1)
+		Dim p2 As EqBand = full.Get(i)
+		If p1.Freq > p2.Freq Then sortedOk = False
+	Next
+	Check("Use these filters: 31 bands placed in nearest frequency slots, sorted ascending", full.Size = 31 And sortedOk _
+		And b0.Freq = 20 And b0.GainDb = 0 And b5.Freq = 64 And Abs(b5.GainDb - (-6.4)) < 0.01 And b30.Freq = 20000 And Abs(b30.GainDb - (-15)) < 0.01, _
+		b0.Freq & " " & b5.Freq & " " & b30.Freq)
 	Check("banker's rounding like Python round()", EqMath.RoundEven(250.5) = 250 And EqMath.RoundEven(251.5) = 252 And EqMath.RoundEven(63.7) = 64, "")
 End Sub
 

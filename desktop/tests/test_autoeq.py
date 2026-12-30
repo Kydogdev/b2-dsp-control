@@ -86,8 +86,12 @@ def test_subtracting_the_eq_active_during_measurement():
 
 
 def test_to_bands31():
-    out = a.to_bands31([{"freq": 300, "gain_db": -6, "q": 4}], EQ_FREQS)
-    assert len(out) == 31 and out[0]["freq"] == 300 and out[1] == {"freq": 25, "gain_db": 0.0, "q": 4.32}
+    out = a.to_bands31([{"freq": 300, "gain_db": -6, "q": 4}, {"freq": 4200, "gain_db": -3, "q": 2}], EQ_FREQS)
+    assert len(out) == 31
+    assert [b["freq"] for b in out] == sorted(b["freq"] for b in out)
+    assert out[0] == {"freq": 20, "gain_db": 0.0, "q": 4.32}
+    assert out[12] == {"freq": 300, "gain_db": -6, "q": 4}  # nearest slot to 315 Hz
+    assert any(b == {"freq": 4200, "gain_db": -3, "q": 2} for b in out)
 
 
 XO = {"hpf": {"enabled": True, "freq": 80, "type": "LR24"}, "lpf": {"enabled": True, "freq": 500, "type": "LR24"}}

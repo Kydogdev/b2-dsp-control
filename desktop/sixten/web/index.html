@@ -688,8 +688,20 @@ function runFit() {
 }
 function useBands(bands, what) {
   const path = eqBandsPath();
-  const full = bands.map(b => ({ freq: b.freq, gain_db: b.gain_db, q: b.q }));
-  for (let i = full.length; i < 31; i++) full.push({ freq: DEF_FREQS[i], gain_db: 0, q: 4.32 });
+  const full = DEF_FREQS.map(f => ({ freq: f, gain_db: 0, q: 4.32 }));
+  const used = new Array(31).fill(false);
+  for (const b of [...bands].slice(0, 31).sort((a, c) => a.freq - c.freq)) {
+    const lf = Math.log(Math.max(20, b.freq));
+    let best = -1, bestD = Infinity;
+    for (let i = 0; i < 31; i++) {
+      if (used[i]) continue;
+      const d = Math.abs(Math.log(DEF_FREQS[i]) - lf);
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    used[best] = true;
+    full[best] = { freq: b.freq, gain_db: b.gain_db, q: b.q };
+  }
+  full.sort((a, c) => a.freq - c.freq);
   setP(S.draft, path, full);   // not mirrored to the L/R partner on purpose
   S.ae.result = S.ae.filters = null;
   renderTab(); draftChanged();

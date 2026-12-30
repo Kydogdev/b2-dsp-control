@@ -190,18 +190,42 @@ Private Sub GroupOrEmpty(M As Matcher, I As Int) As String
 	Return s.Trim
 End Sub
 
-'The bands to put into a channel for imported filters: the filters first, the rest flat at
-'the default centres (Q 4.32), like the PC GUI's useBands.
+'The bands to put into a channel for imported filters: place each filter into its nearest
+'default 1/3-octave slot and keep all 31 bands sorted by frequency (like the PC GUI's useBands).
 Public Sub FillBands(Filters As List) As List
 	Model.Init
 	Dim out As List
 	out.Initialize
-	For Each b As EqBand In Filters
-		out.Add(Model.NewBand(b.Freq, b.GainDb, b.Q, 0, False))
-	Next
-	For i = out.Size To Model.N_BANDS - 1
+	Dim used(Model.N_BANDS) As Boolean
+	For i = 0 To Model.N_BANDS - 1
 		out.Add(Model.NewBand(Model.EqFreqs.Get(i), 0, 4.32, 0, False))
 	Next
+	Dim flt As List
+	flt.Initialize
+	For Each b As EqBand In Filters
+		If flt.Size >= Model.N_BANDS Then Exit
+		flt.Add(b)
+	Next
+	flt.SortType("Freq", True)
+	For Each b As EqBand In flt
+		Dim lf As Double = Logarithm(Max(20, b.Freq), cE)
+		Dim best As Int = -1
+		Dim bestD As Double = 1e9
+		For i = 0 To Model.N_BANDS - 1
+			If used(i) Then Continue
+			Dim df As Int = Model.EqFreqs.Get(i)
+			Dim d As Double = Abs(Logarithm(df, cE) - lf)
+			If d < bestD Then
+				bestD = d
+				best = i
+			End If
+		Next
+		If best >= 0 Then
+			used(best) = True
+			out.Set(best, Model.NewBand(b.Freq, b.GainDb, b.Q, 0, False))
+		End If
+	Next
+	out.SortType("Freq", True)
 	Return out
 End Sub
 
