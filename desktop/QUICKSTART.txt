@@ -1,0 +1,57 @@
+SixTen DSP Control - quick start
+================================
+
+A Windows program for the B2 Audio SixTen and Six Twelve car DSPs. It connects over Bluetooth LE and
+confirms every change with the DSP, so changes are never silently lost.
+
+Use it at your own risk; see LICENSE.txt.
+
+You need
+--------
+- Windows 10 or 11 with Bluetooth LE: almost any laptop, or a USB Bluetooth dongle.
+- Close the phone app before connecting. The DSP accepts only one connection at a time.
+
+First connection
+----------------
+1. Turn the ignition on and wait about 10 seconds for the DSP to start.
+2. Start "SixTen DSP" from the Start menu. It opens in its own window.
+3. Press "Scan for DSP" and pick "Car Music(BLE)". It's remembered after that.
+4. The program reads every setting and saves a backup to Documents\SixTen\backups.
+
+Making changes
+--------------
+- Edits are drafts, outlined in yellow, until you press "Apply". Every change is confirmed
+  by the DSP and then read back to check it.
+- "Auto-apply" sends changes after a short countdown. Big volume jumps always wait for Apply.
+- MUTE ALL is always at the top right.
+- "Save to DSP memory" stores the current settings in one of the DSP's 6 memories. The old
+  contents of that memory are backed up first.
+- Name your channels by clicking the name box on each channel card.
+
+Working without the car
+-----------------------
+The program also works offline. Open a backup or a saved tune, adjust it, then use Save...
+In the car, connect, open the tune and press Apply. Every difference is listed first.
+
+Auto-EQ from REW
+----------------
+EQ tab, "Auto-EQ from REW". Measure one channel at a time with REW, then use
+File > Export > Export measurement as text. The program fits the EQ for you and previews it.
+You can also import REW's own filter settings.
+
+DSP password
+------------
+The DSP doesn't enforce its password; only the old phone app asks for it. You can show,
+change or reset it (to 000000) under "Presets & more". This program never needs it.
+
+Command line
+------------
+The "sixten" command-line program is installed next to the GUI, for example:
+  sixten --help
+  sixten backup my-settings.json
+  sixten set gain 1,2 -3
+
+Files
+-----
+Settings backups, saved tunes and logs are in Documents\SixTen. If something goes wrong,
+the log from that session (Documents\SixTen\logs) shows exactly what happened.

@@ -1,0 +1,74 @@
+SixTen DSP Control for Mac - quick start
+========================================
+
+A Mac program for the B2 Audio SixTen and Six Twelve car DSPs. It connects over Bluetooth LE and
+confirms every change with the DSP, so changes are never silently lost.
+
+Use it at your own risk; see LICENSE.txt.
+
+You need
+--------
+- macOS 11 (Big Sur) or later. Every Mac since about 2012 has Bluetooth LE.
+- Google Chrome or Microsoft Edge is recommended: the program then opens in its own window.
+  Without them it opens as a Safari tab, which works the same.
+- Close the phone app before connecting. The DSP accepts only one connection at a time.
+
+Installing
+----------
+1. Open the .dmg and drag "SixTen DSP" onto the Applications folder.
+2. The first time, macOS may say it "cannot verify the developer", because the app isn't
+   signed with a paid Apple certificate. Open System Settings > Privacy & Security, scroll
+   down and press "Open Anyway" next to "SixTen DSP". You only need to do this once.
+
+First connection
+----------------
+1. Turn the ignition on and wait about 10 seconds for the DSP to start.
+2. Start "SixTen DSP" from Applications or Launchpad. It has no Dock icon; its window is the
+   program, and it quits by itself about 15 seconds after you close the window.
+3. Allow Bluetooth when macOS asks. If you pressed "Don't Allow", turn it back on under
+   System Settings > Privacy & Security > Bluetooth.
+4. Press "Scan for DSP" and pick "Car Music(BLE)". It's remembered after that.
+   The address shown is one your Mac makes up for the DSP. It is not the same as on Windows.
+5. The program reads every setting and saves a backup to Documents/SixTen/backups.
+
+Making changes
+--------------
+- Edits are drafts, outlined in yellow, until you press "Apply". Every change is confirmed
+  by the DSP and then read back to check it.
+- "Auto-apply" sends changes after a short countdown. Big volume jumps always wait for Apply.
+- MUTE ALL is always at the top right.
+- "Save to DSP memory" stores the current settings in one of the DSP's 6 memories. The old
+  contents of that memory are backed up first.
+- Name your channels by clicking the name box on each channel card.
+
+Working without the car
+-----------------------
+The program also works offline. Open a backup or a saved tune, adjust it, then use Save...
+In the car, connect, open the tune and press Apply. Every difference is listed first.
+Tune files are the same on Windows and Mac, so you can move them between the two.
+
+Auto-EQ from REW
+----------------
+EQ tab, "Auto-EQ from REW". Measure one channel at a time with REW, then use
+File > Export > Export measurement as text. The program fits the EQ for you and previews it.
+You can also import REW's own filter settings.
+
+DSP password
+------------
+The DSP doesn't enforce its password; only the old phone app asks for it. You can show,
+change or reset it (to 000000) under "Presets & more". This program never needs it.
+
+Command line
+------------
+The "sixten" command-line program is inside the app. To use it from Terminal:
+  ln -s "/Applications/SixTen DSP.app/Contents/MacOS/sixten" /usr/local/bin/sixten
+then, for example:
+  sixten --help
+  sixten backup my-settings.json
+  sixten set gain 1,2 -3
+Terminal will ask for Bluetooth permission the first time.
+
+Files
+-----
+Settings backups, saved tunes and logs are in Documents/SixTen. If something goes wrong,
+the log from that session (Documents/SixTen/logs) shows exactly what happened.

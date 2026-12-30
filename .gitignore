@@ -1,0 +1,41 @@
+# ---- Python / Desktop (Windows & macOS) ----
+desktop/.venv/
+desktop/build/
+desktop/dist/
+desktop/packaging/build/
+desktop/.pytest_cache/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Personal local tunes & car test scripts
+desktop/tunes/
+desktop/RUNBOOK.md
+desktop/lr-test.bat
+desktop/tune-test.bat
+desktop/tune-test-even-left.bat
+desktop/undo.bat
+
+# ---- B4X / Mobile (Android B4A, iOS B4i, B4J harnesses) ----
+mobile/**/Objects/
+mobile/SixTen/B4J-UI/shots/
+*.meta
+
+# Compiled installers, APKs, and archives (distribute via GitHub Releases)
+*.apk
+*.aab
+*.ipa
+*.exe
+*.dmg
+*.pkg
+*.msi
+*.jar
+*.dex
+*.zip
+
+# ---- Logs, captures, and OS/editor junk ----
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

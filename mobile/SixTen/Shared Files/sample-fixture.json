@@ -1,0 +1,2104 @@
+{
+  "format": "sixten-settings/1",
+  "device": {
+    "proid": "0xF135",
+    "firmware": "1.0.15",
+    "date": "2025-09-03"
+  },
+  "master": {
+    "gain_db": 0.0,
+    "mute": false,
+    "phase_inverted": false
+  },
+  "outputs": [
+    {
+      "ch": 1,
+      "gain_db": -4.0,
+      "mute": false,
+      "phase_inverted": false,
+      "delay_ms": 0.0,
+      "delay_bypass": false,
+      "hpf": {
+        "enabled": true,
+        "freq": 3150,
+        "type": "LR24"
+      },
+      "lpf": {
+        "enabled": false,
+        "freq": 4500,
+        "type": "LR24"
+      },
+      "limiter": {
+        "threshold_db": 0,
+        "attack_ms": 0.1,
+        "release_ms": 1
+      },
+      "mix": {
+        "IN1": 0,
+        "IN2": 0,
+        "IN3": 0,
+        "IN4": 0,
+        "IN5": 100,
+        "IN6": 0,
+        "BT_L": 0,
+        "BT_R": 0
+      },
+      "eq": [
+        {
+          "freq": 20,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 25,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 31,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 40,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 50,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 63,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 80,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 100,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 125,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 160,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 200,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 250,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 315,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 400,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 630,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 800,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1250,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1600,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 2000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 2500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 3150,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 4000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 5000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 6300,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 8000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 10000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 12500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 16000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 20000,
+          "gain_db": 0.0,
+          "q": 4.32
+        }
+      ]
+    },
+    {
+      "ch": 2,
+      "gain_db": -4.0,
+      "mute": false,
+      "phase_inverted": false,
+      "delay_ms": 0.0,
+      "delay_bypass": false,
+      "hpf": {
+        "enabled": true,
+        "freq": 3150,
+        "type": "LR24"
+      },
+      "lpf": {
+        "enabled": false,
+        "freq": 4500,
+        "type": "LR24"
+      },
+      "limiter": {
+        "threshold_db": 0,
+        "attack_ms": 0.1,
+        "release_ms": 1
+      },
+      "mix": {
+        "IN1": 0,
+        "IN2": 0,
+        "IN3": 0,
+        "IN4": 0,
+        "IN5": 0,
+        "IN6": 100,
+        "BT_L": 0,
+        "BT_R": 100
+      },
+      "eq": [
+        {
+          "freq": 20,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 25,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 31,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 40,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 50,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 63,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 80,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 100,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 125,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 160,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 200,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 250,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 315,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 400,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 630,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 800,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1250,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1600,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 2000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 2500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 3150,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 4000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 5000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 6300,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 8000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 10000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 12500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 16000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 20000,
+          "gain_db": 0.0,
+          "q": 4.32
+        }
+      ]
+    },
+    {
+      "ch": 3,
+      "gain_db": -7.0,
+      "mute": false,
+      "phase_inverted": false,
+      "delay_ms": 0.0,
+      "delay_bypass": false,
+      "hpf": {
+        "enabled": true,
+        "freq": 800,
+        "type": "LR24"
+      },
+      "lpf": {
+        "enabled": true,
+        "freq": 3150,
+        "type": "LR24"
+      },
+      "limiter": {
+        "threshold_db": 0,
+        "attack_ms": 0.1,
+        "release_ms": 1
+      },
+      "mix": {
+        "IN1": 0,
+        "IN2": 0,
+        "IN3": 0,
+        "IN4": 0,
+        "IN5": 100,
+        "IN6": 0,
+        "BT_L": 0,
+        "BT_R": 0
+      },
+      "eq": [
+        {
+          "freq": 20,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 25,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 31,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 40,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 50,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 63,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 80,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 100,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 125,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 160,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 200,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 250,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 315,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 400,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 630,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 800,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1250,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1600,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 2000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 2500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 3150,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 4000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 5000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 6300,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 8000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 10000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 12500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 16000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 20000,
+          "gain_db": 0.0,
+          "q": 4.32
+        }
+      ]
+    },
+    {
+      "ch": 4,
+      "gain_db": -7.0,
+      "mute": false,
+      "phase_inverted": false,
+      "delay_ms": 0.0,
+      "delay_bypass": false,
+      "hpf": {
+        "enabled": true,
+        "freq": 800,
+        "type": "LR24"
+      },
+      "lpf": {
+        "enabled": true,
+        "freq": 3150,
+        "type": "LR24"
+      },
+      "limiter": {
+        "threshold_db": 0,
+        "attack_ms": 0.1,
+        "release_ms": 1
+      },
+      "mix": {
+        "IN1": 0,
+        "IN2": 0,
+        "IN3": 0,
+        "IN4": 0,
+        "IN5": 0,
+        "IN6": 100,
+        "BT_L": 0,
+        "BT_R": 100
+      },
+      "eq": [
+        {
+          "freq": 20,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 25,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 31,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 40,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 50,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 63,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 80,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 100,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 125,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 160,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 200,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 250,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 315,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 400,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 630,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 800,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1250,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1600,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 2000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 2500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 3150,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 4000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 5000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 6300,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 8000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 10000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 12500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 16000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 20000,
+          "gain_db": 0.0,
+          "q": 4.32
+        }
+      ]
+    },
+    {
+      "ch": 5,
+      "gain_db": -4.0,
+      "mute": false,
+      "phase_inverted": false,
+      "delay_ms": 0.0,
+      "delay_bypass": false,
+      "hpf": {
+        "enabled": true,
+        "freq": 75,
+        "type": "LR24"
+      },
+      "lpf": {
+        "enabled": true,
+        "freq": 750,
+        "type": "LR24"
+      },
+      "limiter": {
+        "threshold_db": 0,
+        "attack_ms": 0.1,
+        "release_ms": 1
+      },
+      "mix": {
+        "IN1": 0,
+        "IN2": 0,
+        "IN3": 0,
+        "IN4": 0,
+        "IN5": 100,
+        "IN6": 0,
+        "BT_L": 0,
+        "BT_R": 0
+      },
+      "eq": [
+        {
+          "freq": 20,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 25,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 31,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 40,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 50,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 63,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 80,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 100,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 125,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 160,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 200,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 250,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 315,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 400,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 630,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 800,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1250,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1600,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 2000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 2500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 3150,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 4000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 5000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 6300,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 8000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 10000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 12500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 16000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 20000,
+          "gain_db": 0.0,
+          "q": 4.32
+        }
+      ]
+    },
+    {
+      "ch": 6,
+      "gain_db": -4.0,
+      "mute": false,
+      "phase_inverted": false,
+      "delay_ms": 0.0,
+      "delay_bypass": false,
+      "hpf": {
+        "enabled": true,
+        "freq": 75,
+        "type": "LR24"
+      },
+      "lpf": {
+        "enabled": true,
+        "freq": 750,
+        "type": "LR24"
+      },
+      "limiter": {
+        "threshold_db": 0,
+        "attack_ms": 0.1,
+        "release_ms": 1
+      },
+      "mix": {
+        "IN1": 0,
+        "IN2": 0,
+        "IN3": 0,
+        "IN4": 0,
+        "IN5": 0,
+        "IN6": 100,
+        "BT_L": 0,
+        "BT_R": 100
+      },
+      "eq": [
+        {
+          "freq": 20,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 25,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 31,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 40,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 50,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 63,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 80,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 100,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 125,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 160,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 200,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 250,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 315,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 400,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 630,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 800,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1250,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1600,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 2000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 2500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 3150,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 4000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 5000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 6300,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 8000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 10000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 12500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 16000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 20000,
+          "gain_db": 0.0,
+          "q": 4.32
+        }
+      ]
+    },
+    {
+      "ch": 7,
+      "gain_db": -5.0,
+      "mute": false,
+      "phase_inverted": false,
+      "delay_ms": 0.0,
+      "delay_bypass": false,
+      "hpf": {
+        "enabled": false,
+        "freq": 80,
+        "type": "LR24"
+      },
+      "lpf": {
+        "enabled": false,
+        "freq": 600,
+        "type": "LR24"
+      },
+      "limiter": {
+        "threshold_db": 0,
+        "attack_ms": 0.1,
+        "release_ms": 1
+      },
+      "mix": {
+        "IN1": 0,
+        "IN2": 0,
+        "IN3": 0,
+        "IN4": 0,
+        "IN5": 100,
+        "IN6": 0,
+        "BT_L": 0,
+        "BT_R": 0
+      },
+      "eq": [
+        {
+          "freq": 20,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 25,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 31,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 40,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 50,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 63,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 80,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 100,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 125,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 160,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 200,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 250,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 315,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 400,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 630,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 800,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1250,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1600,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 2000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 2500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 3150,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 4000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 5000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 6300,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 8000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 10000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 12500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 16000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 20000,
+          "gain_db": 0.0,
+          "q": 4.32
+        }
+      ]
+    },
+    {
+      "ch": 8,
+      "gain_db": -5.0,
+      "mute": false,
+      "phase_inverted": false,
+      "delay_ms": 0.0,
+      "delay_bypass": false,
+      "hpf": {
+        "enabled": false,
+        "freq": 80,
+        "type": "LR24"
+      },
+      "lpf": {
+        "enabled": false,
+        "freq": 600,
+        "type": "LR24"
+      },
+      "limiter": {
+        "threshold_db": 0,
+        "attack_ms": 0.1,
+        "release_ms": 1
+      },
+      "mix": {
+        "IN1": 0,
+        "IN2": 0,
+        "IN3": 0,
+        "IN4": 0,
+        "IN5": 0,
+        "IN6": 100,
+        "BT_L": 0,
+        "BT_R": 0
+      },
+      "eq": [
+        {
+          "freq": 20,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 25,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 31,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 40,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 50,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 63,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 80,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 100,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 125,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 160,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 200,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 250,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 315,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 400,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 630,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 800,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1250,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1600,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 2000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 2500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 3150,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 4000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 5000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 6300,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 8000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 10000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 12500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 16000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 20000,
+          "gain_db": 0.0,
+          "q": 4.32
+        }
+      ]
+    },
+    {
+      "ch": 9,
+      "gain_db": 3.0,
+      "mute": false,
+      "phase_inverted": false,
+      "delay_ms": 0.0,
+      "delay_bypass": false,
+      "hpf": {
+        "enabled": true,
+        "freq": 25,
+        "type": "LR24"
+      },
+      "lpf": {
+        "enabled": true,
+        "freq": 80,
+        "type": "LR24"
+      },
+      "limiter": {
+        "threshold_db": 0,
+        "attack_ms": 0.1,
+        "release_ms": 1
+      },
+      "mix": {
+        "IN1": 0,
+        "IN2": 0,
+        "IN3": 100,
+        "IN4": 100,
+        "IN5": 0,
+        "IN6": 0,
+        "BT_L": 0,
+        "BT_R": 100
+      },
+      "eq": [
+        {
+          "freq": 20,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 25,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 31,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 40,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 50,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 63,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 80,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 100,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 125,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 160,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 200,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 250,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 315,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 400,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 630,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 800,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1250,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1600,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 2000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 2500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 3150,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 4000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 5000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 6300,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 8000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 10000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 12500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 16000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 20000,
+          "gain_db": 0.0,
+          "q": 4.32
+        }
+      ]
+    },
+    {
+      "ch": 10,
+      "gain_db": 3.0,
+      "mute": false,
+      "phase_inverted": false,
+      "delay_ms": 0.0,
+      "delay_bypass": false,
+      "hpf": {
+        "enabled": true,
+        "freq": 25,
+        "type": "LR24"
+      },
+      "lpf": {
+        "enabled": true,
+        "freq": 80,
+        "type": "LR24"
+      },
+      "limiter": {
+        "threshold_db": 0,
+        "attack_ms": 0.1,
+        "release_ms": 1
+      },
+      "mix": {
+        "IN1": 0,
+        "IN2": 0,
+        "IN3": 100,
+        "IN4": 100,
+        "IN5": 0,
+        "IN6": 0,
+        "BT_L": 0,
+        "BT_R": 100
+      },
+      "eq": [
+        {
+          "freq": 20,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 25,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 31,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 40,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 50,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 63,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 80,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 100,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 125,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 160,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 200,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 250,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 315,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 400,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 630,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 800,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1250,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 1600,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 2000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 2500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 3150,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 4000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 5000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 6300,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 8000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 10000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 12500,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 16000,
+          "gain_db": 0.0,
+          "q": 4.32
+        },
+        {
+          "freq": 20000,
+          "gain_db": 0.0,
+          "q": 4.32
+        }
+      ]
+    }
+  ],
+  "input_eq": [
+    {
+      "freq": 20,
+      "gain_db": 8.67,
+      "q": 4.32
+    },
+    {
+      "freq": 25,
+      "gain_db": 8.78,
+      "q": 4.32
+    },
+    {
+      "freq": 31,
+      "gain_db": 7.06,
+      "q": 4.32
+    },
+    {
+      "freq": 40,
+      "gain_db": 4.17,
+      "q": 4.32
+    },
+    {
+      "freq": 50,
+      "gain_db": 4.05,
+      "q": 4.32
+    },
+    {
+      "freq": 63,
+      "gain_db": 0.0,
+      "q": 4.32
+    },
+    {
+      "freq": 80,
+      "gain_db": 0.0,
+      "q": 4.32
+    },
+    {
+      "freq": 100,
+      "gain_db": 0.0,
+      "q": 4.32
+    },
+    {
+      "freq": 125,
+      "gain_db": 0.0,
+      "q": 4.32
+    },
+    {
+      "freq": 160,
+      "gain_db": 0.0,
+      "q": 4.32
+    },
+    {
+      "freq": 200,
+      "gain_db": 0.0,
+      "q": 4.32
+    },
+    {
+      "freq": 250,
+      "gain_db": 0.0,
+      "q": 4.32
+    },
+    {
+      "freq": 315,
+      "gain_db": 0.0,
+      "q": 4.32
+    },
+    {
+      "freq": 400,
+      "gain_db": 0.0,
+      "q": 4.32
+    },
+    {
+      "freq": 500,
+      "gain_db": 0.0,
+      "q": 4.32
+    },
+    {
+      "freq": 630,
+      "gain_db": 0.0,
+      "q": 4.32
+    },
+    {
+      "freq": 800,
+      "gain_db": 0.0,
+      "q": 4.32
+    },
+    {
+      "freq": 1000,
+      "gain_db": 0.0,
+      "q": 4.32
+    },
+    {
+      "freq": 1250,
+      "gain_db": 0.0,
+      "q": 4.32
+    },
+    {
+      "freq": 1600,
+      "gain_db": 0.0,
+      "q": 4.32
+    },
+    {
+      "freq": 2000,
+      "gain_db": 0.0,
+      "q": 4.32
+    },
+    {
+      "freq": 2500,
+      "gain_db": 0.0,
+      "q": 4.32
+    },
+    {
+      "freq": 3150,
+      "gain_db": 0.0,
+      "q": 4.32
+    },
+    {
+      "freq": 4000,
+      "gain_db": 0.0,
+      "q": 4.32
+    },
+    {
+      "freq": 5000,
+      "gain_db": 0.0,
+      "q": 4.32
+    },
+    {
+      "freq": 6300,
+      "gain_db": 0.0,
+      "q": 4.32
+    },
+    {
+      "freq": 8000,
+      "gain_db": 0.0,
+      "q": 4.32
+    },
+    {
+      "freq": 10000,
+      "gain_db": 0.0,
+      "q": 4.32
+    },
+    {
+      "freq": 12500,
+      "gain_db": 0.0,
+      "q": 4.32
+    },
+    {
+      "freq": 16000,
+      "gain_db": 0.0,
+      "q": 4.32
+    },
+    {
+      "freq": 20000,
+      "gain_db": 0.0,
+      "q": 4.32
+    }
+  ],
+  "noise_gate": {
+    "enabled": true,
+    "threshold_db": -90
+  },
+  "source_atten": 73,
+  "presets": {
+    "current": 2,
+    "startup": 2,
+    "names": {
+      "0": "1",
+      "1": "1",
+      "2": "1",
+      "3": "2",
+      "4": "3",
+      "5": "4",
+      "6": "5",
+      "7": "6"
+    }
+  },
+  "channel_names": [
+    "Tweeter L",
+    "Tweeter R",
+    "Mid L",
+    "Mid R",
+    "Midbass L",
+    "Midbass R",
+    "Rear L",
+    "Rear R",
+    "Sub",
+    "Sub"
+  ],
+  "note": "DSP settings as of 2026-10-07 23:56, rebuilt from the sixten logs (CH9/10 gain +3 dB was the last change)."
+}

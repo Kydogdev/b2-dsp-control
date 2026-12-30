@@ -1,0 +1,1113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SixTen DSP</title>
+<style>
+:root {
+  --bg: #111418; --panel: #1a1f26; --panel2: #222933; --line: #2e3744; --text: #e6e9ee; --muted: #8b95a5;
+  --accent: #4da3ff; --ok: #3ecf8e; --warn: #f5b942; --bad: #ff5d5d; --dirty: #f5b942;
+  --c-tw: #4fc3f7; --c-mid: #81c784; --c-mb: #ffb74d; --c-rear: #ba68c8; --c-sub: #ff7a7a;
+}
+:root[data-theme="light"] {
+  --bg: #f3f5f8; --panel: #ffffff; --panel2: #eef1f5; --line: #d5dbe3; --text: #18202b; --muted: #5d6878;
+  --accent: #1f6fd1; --ok: #138a55; --warn: #b7791f; --bad: #d03030; --dirty: #c27c0e;
+  --c-tw: #0288d1; --c-mid: #388e3c; --c-mb: #ef6c00; --c-rear: #8e24aa; --c-sub: #d32f2f;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, "Segoe UI", sans-serif; }
+button, input, select { font: inherit; color: inherit; }
+button { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .45; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+input[type=number], input[type=text], select { background: var(--panel2); border: 1px solid var(--line); border-radius: 5px; padding: 3px 6px; }
+input[type=number] { width: 78px; }
+input[type=range] { accent-color: var(--accent); }
+input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; vertical-align: middle; }
+
+header { position: sticky; top: 0; z-index: 10; background: var(--panel); border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 12px; padding: 8px 14px; flex-wrap: wrap; }
+header h1 { font-size: 16px; margin: 0 6px 0 0; letter-spacing: .3px; }
+.pill { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border-radius: 999px; background: var(--panel2); border: 1px solid var(--line); white-space: nowrap; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--bad); }
+.dot.ready { background: var(--ok); }
+.dot.busy { background: var(--warn); animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+.muted { color: var(--muted); }
+.spacer { flex: 1; }
+.progress { width: 120px; height: 6px; background: var(--panel2); border-radius: 3px; overflow: hidden; display: inline-block; vertical-align: middle; }
+.progress > i { display: block; height: 100%; background: var(--accent); }
+#countdown { color: var(--warn); font-weight: 600; }
+#guardNote { color: var(--warn); max-width: 360px; }
+#btnMute { background: var(--bad); border-color: var(--bad); color: #fff; font-weight: 700; padding: 8px 16px; letter-spacing: .5px; }
+#btnMute.on { animation: pulse 1.2s infinite; }
+
+nav { display: flex; gap: 2px; padding: 0 14px; background: var(--panel); border-bottom: 1px solid var(--line); align-items: center; flex-wrap: wrap; }
+nav button { border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; padding: 10px 14px; color: var(--muted); }
+nav button.active { color: var(--text); border-bottom-color: var(--accent); }
+nav label { margin-left: 14px; color: var(--muted); }
+#memPill { margin-left: auto; padding: 2px 4px 2px 8px; }
+#memPill button { padding: 3px 10px; color: var(--text); border-color: var(--accent); }
+#memSlot { max-width: 230px; }
+
+main { padding: 14px; max-width: 1400px; margin: 0 auto; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+.card h2 { font-size: 14px; margin: 0 0 10px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .6px; }
+.banner { background: var(--panel2); border: 1px solid var(--warn); border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; display: flex; gap: 12px; align-items: center; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; }
+.field { display: inline-flex; align-items: center; gap: 6px; border-radius: 6px; padding: 2px; }
+.dirty { box-shadow: 0 0 0 2px var(--dirty); background: color-mix(in srgb, var(--dirty) 12%, transparent); }
+.chname { width: 120px; font-weight: 600; border-style: dashed !important; }
+.chname:hover, .chname:focus { border-style: solid !important; border-color: var(--accent) !important; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+
+.strips { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.strip { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: grid; gap: 8px; }
+.strip .row { display: flex; align-items: center; gap: 8px; }
+.strip .row > span:first-child { width: 64px; color: var(--muted); font-size: 12px; }
+.strip input[type=range] { flex: 1; min-width: 0; }
+.strip .field { flex: 1; min-width: 0; }
+.strip input[type=number] { width: 66px; }
+.strip .chname { flex: 1; min-width: 0; }
+.big { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+svg.graph { width: 100%; display: block; background: var(--panel2); border-radius: 8px; touch-action: none; user-select: none; }
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .axis { fill: var(--muted); font-size: 11px; }
+svg .handle { cursor: grab; }
+svg .handle:active { cursor: grabbing; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.chips button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.eqtable { max-height: 420px; overflow: auto; }
+.eqtable tr.sel { background: color-mix(in srgb, var(--accent) 15%, transparent); }
+
+#toasts { position: fixed; right: 14px; bottom: 14px; display: grid; gap: 8px; z-index: 50; max-width: 460px; }
+.toast { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 10px 12px; box-shadow: 0 6px 20px rgba(0,0,0,.35); cursor: pointer; }
+.toast.error { border-left-color: var(--bad); }
+.toast.warn { border-left-color: var(--warn); }
+.toast.ok { border-left-color: var(--ok); }
+
+dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 18px; max-width: 640px; width: 92vw; }
+dialog::backdrop { background: rgba(0,0,0,.55); }
+dialog ul { max-height: 320px; overflow: auto; padding-left: 18px; }
+dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+.log { font: 12px/1.45 ui-monospace, Consolas, monospace; max-height: 70vh; overflow: auto; white-space: pre-wrap; }
+.log .WARNING { color: var(--warn); }
+.log .ERROR { color: var(--bad); }
+.hint { color: var(--muted); font-size: 12px; }
+.mixcell input { width: 58px; }
+.mixcell.on input { border-color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>SixTen DSP</h1>
+  <button id="btnAbout" title="About" style="padding:2px 9px;border-radius:50%">i</button>
+  <span class="pill"><span id="dot" class="dot"></span><span id="linkText">Starting…</span></span>
+  <span id="devInfo" class="muted"></span>
+  <span id="busy" class="muted"></span>
+  <span class="spacer"></span>
+  <span id="fileInfo" class="muted"></span>
+  <button id="btnOpen" title="Open a saved tune or backup (works without the DSP)">Open…</button>
+  <button id="btnSave" title="Save the current settings as a tune file (Ctrl+S)">Save…</button>
+  <span id="guardNote"></span>
+  <span id="countdown"></span>
+  <label class="pill" title="Send changes automatically after a short countdown. Big gain jumps and unmutes still need Apply.">
+    <input type="checkbox" id="auto"> Auto-apply
+    <select id="autoDelay"><option value="1.5">1.5 s</option><option value="2.5">2.5 s</option><option value="3.5">3.5 s</option><option value="5">5 s</option></select>
+  </label>
+  <button id="btnDiscard" title="Throw away unsent changes">Discard</button>
+  <button id="btnApply" class="primary">Apply</button>
+  <button id="btnMute">MUTE ALL</button>
+</header>
+<nav id="tabs">
+  <button data-tab="channels">Channels</button>
+  <button data-tab="eq">EQ</button>
+  <button data-tab="xover">Crossovers</button>
+  <button data-tab="align">Time alignment</button>
+  <button data-tab="mixer">Mixer</button>
+  <button data-tab="more">Presets &amp; more</button>
+  <button data-tab="log">Log</button>
+  <span class="pill" id="memPill" title="Store what the DSP is playing now in one of its 6 memories (recall them under Presets & more)">
+    <select id="memSlot"></select>
+    <button id="btnMemSave">Save to DSP memory</button>
+  </span>
+  <label title="Edits to a left channel are copied to its right partner (1+2, 3+4, ...): gain, mute, crossovers, EQ, limiter. Delay and mixer are never linked."><input type="checkbox" id="linked" checked> Link L/R pairs</label>
+</nav>
+<main id="main"></main>
+<div id="toasts"></div>
+<dialog id="dlg"><h3 id="dlgTitle"></h3><div id="dlgBody"></div><div class="actions" id="dlgActions"></div></dialog>
+<input type="file" id="fileInput" accept=".json,application/json" hidden>
+<input type="file" id="rewInput" accept=".txt,.csv,.frd,.text" hidden>
+
+<script>
+"use strict";
+// ---------------------------------------------------------------- state
+const S = {
+  snap: null, device: null, draft: null, tab: "channels", eqCh: 0, selBand: null,
+  linked: true, auto: false, autoDelay: 2.5, deadline: null, dragging: false,
+  maxGain: 6, theme: "dark", names: [], distances: null, logs: [], resetDraft: false, ws: null,
+  fileBase: null, fileSaved: null, fileName: null, fileKind: null, needScan: false, inNames: [],
+};
+const inName = k => { const i = INPUTS.indexOf(k), v = i >= 0 ? S.inNames[i] : null; return v && v !== k ? v : k.replace("_", " "); };
+const DEF_FREQS = [20, 25, 31, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000, 5000, 6300, 8000, 10000, 12500, 16000, 20000];
+// auto-EQ: preview for one channel at a time; options remembered per session
+S.ae = { ch: null, name: null, text: null, result: null, filters: null, pick: null,
+  opt: { target: "house", bass_db: 6, bass_hz: 120, tilt: -0.5, max_bands: 12, max_boost: 3, max_cut: 12, smoothing: 6, subtract: true, custom_text: null, custom_name: null } };
+const KIND_LABEL = { tune: "your tune", backup: "backup", example: "ready-made", new: "new", upload: "file" };
+// What edits are compared against: the DSP when connected, else the file as opened/saved.
+const ref = () => S.device || S.fileBase;
+const CORE = ["master", "outputs", "input_eq", "noise_gate", "source_atten"];
+const core = x => Object.fromEntries(CORE.map(k => [k, x[k]]));
+const fileDirty = () => !!(S.fileSaved && S.draft && !same(core(S.draft), S.fileSaved));
+const FILTERS = ["BW6","BW12","BW18","BW24","BW36","BW48","BS12","BS24","BS36","BS48","LR12","LR24","LR36","LR48"];
+const INPUTS = ["IN1","IN2","IN3","IN4","IN5","IN6","BT_L","BT_R"];
+const GROUP_COLORS = ["--c-tw","--c-mid","--c-mb","--c-rear","--c-sub"];
+const $ = (s, el = document) => el.querySelector(s);
+const clone = o => JSON.parse(JSON.stringify(o));
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const getP = (o, p) => p.split(".").reduce((a, k) => a == null ? a : a[k], o);
+function setP(o, p, v) { const k = p.split("."); let a = o; for (let i = 0; i < k.length - 1; i++) a = a[k[i]]; a[k[k.length - 1]] = v; }
+const chName = i => S.names[i] || `CH${i + 1}`;
+const chLabel = i => chName(i) === `CH${i + 1}` ? `CH${i + 1}` : `CH${i + 1} ${chName(i)}`;
+// speaker group per output: tweeter, mid, midbass, rear, sub (SixTen: CH9 centre counts as rear)
+const GROUPS = { 10: [0, 0, 1, 1, 2, 2, 3, 3, 3, 4], 12: [0, 0, 1, 1, 2, 2, 3, 3, 3, 3, 4, 4] };
+const nOut = () => (S.draft || S.device)?.outputs.length || 10;
+const color = i => getComputedStyle(document.documentElement).getPropertyValue(GROUP_COLORS[(GROUPS[nOut()] || GROUPS[10])[i] ?? 4]).trim();
+const fmtDb = v => (v > 0 ? "+" : "") + (+v).toFixed(Math.abs(v % 1) > 1e-9 ? 1 : 0) + " dB";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "class") e.className = v;
+    else if (v !== null && v !== undefined && v !== false) e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(k));
+  return e;
+}
+
+// ---------------------------------------------------------------- server link
+function connectWs() {
+  const ws = new WebSocket(`ws://${location.host}/ws`);
+  S.ws = ws;
+  ws.onmessage = ev => onMessage(JSON.parse(ev.data));
+  ws.onclose = () => { setLinkPill("closed", "App stopped - close this window and start SixTen again"); setTimeout(connectWs, 2000); };
+}
+const send = msg => S.ws && S.ws.readyState === 1 && S.ws.send(JSON.stringify(msg));
+function saveConfig(part) { send({ type: "save_config", ...part }); }
+
+function onMessage(m) {
+  if (m.type === "snapshot") onSnapshot(m);
+  else if (m.type === "toast") toast(m.level, m.text);
+  else if (m.type === "applied") { if (m.count) toast("ok", `✓ ${m.count} change(s) applied and verified on the DSP`); }
+  else if (m.type === "log") { S.logs.push({ t: new Date().toLocaleTimeString(), level: m.level, text: m.text }); if (S.logs.length > 400) S.logs.shift(); if (S.tab === "log") renderTab(); }
+  else if (m.type === "need_scan") { S.needScan = true; if (!S.draft) renderTab(); }
+  else if (m.type === "files") showFiles(m.files);
+  else if (m.type === "file") openDoc(m.data, m.name, m.kind);
+  else if (m.type === "saved") onSaved(m);
+  else if (m.type === "password") { S.password = m.value; if (S.tab === "more") renderTab(); }
+  else if (m.type === "autoeq_result") { if (m.ch === S.ae.ch) { S.ae.result = m; S.ae.filters = null; S.ae.busy = false; if (S.tab === "eq") renderTab(); } }
+  else if (m.type === "rew_filters") { if (m.ch === S.ae.ch) { S.ae.filters = m; S.ae.result = null; if (S.tab === "eq") renderTab(); m.warnings.forEach(w => toast("warn", w)); } }
+  else if (m.type === "scan_result") showScan(m.devices);
+}
+
+function merge3(base, theirs, mine) {
+  // Rebase the draft onto a new device state: untouched parts follow the device, edited parts are kept.
+  if (same(mine, base)) return clone(theirs);
+  if (mine && theirs && base && typeof mine === "object" && typeof theirs === "object" && Array.isArray(mine) === Array.isArray(theirs)) {
+    const out = Array.isArray(theirs) ? [] : {};
+    for (const k of Object.keys(theirs)) out[k] = k in mine ? merge3(base[k], theirs[k], mine[k]) : clone(theirs[k]);
+    return out;
+  }
+  return mine;
+}
+
+function onSnapshot(s) {
+  const first = !S.snap;
+  S.snap = s;
+  S.names = s.names || [];
+  S.inNames = s.input_names || INPUTS.slice();
+  if (first) {
+    const ui = s.ui || {};
+    S.maxGain = ui.maxGain ?? 6; S.autoDelay = ui.autoDelay ?? 2.5; S.theme = ui.theme || "dark"; S.autoConnect = ui.autoConnect ?? true;
+    S.distances = s.distances || null;
+    applyTheme(); $("#autoDelay").value = String(S.autoDelay);
+  }
+  if (s.device) {
+    const prev = S.device;
+    if (!S.draft || S.resetDraft) { S.draft = clone(s.device); S.resetDraft = false; }
+    else if (prev && !same(prev, s.device)) S.draft = merge3(prev, s.device, S.draft);
+    S.device = s.device;
+    if (!prev) {
+      if (S.fileName) {
+        const n = changes().length;
+        toast(n ? "warn" : "ok", n ? `Connected. “${S.fileName}” differs from the DSP in ${n} setting(s): review the highlighted changes, then press Apply to write them.` : `Connected. The DSP already matches “${S.fileName}”.`);
+      }
+      renderTab();
+    }
+  } else if (!S.draft) renderTab();  // "connecting" screen shows live progress
+  if (S.draft && S.lastLink !== s.link.state && S.tab !== "log") renderTab();  // banner on/off
+  S.lastLink = s.link.state;
+  renderHeader();
+  refresh();
+}
+
+// ---------------------------------------------------------------- changes (mirrors model.diff)
+function guardGain(prev, next) {
+  if (next.gain_db - prev.gain_db > 6) return `${fmtDb(next.gain_db - prev.gain_db)} jump`;
+  if (prev.mute && !next.mute) return "unmute";
+  return null;
+}
+function changes() {
+  const d = ref(), r = S.draft, out = [];
+  if (!d || !r) return out;
+  const add = (text, guard = null) => out.push({ text, guard });
+  const m0 = d.master, m1 = r.master;
+  if (!same([m0.gain_db, m0.mute, m0.phase_inverted], [m1.gain_db, m1.mute, m1.phase_inverted]))
+    add(`Master ${fmtDb(m1.gain_db)}${m1.mute ? " (muted)" : ""}`, guardGain(m0, m1));
+  r.outputs.forEach((o, i) => {
+    const p = d.outputs[i], n = chLabel(i);
+    if (!same([p.gain_db, p.mute, p.phase_inverted], [o.gain_db, o.mute, o.phase_inverted]))
+      add(`${n}: gain ${fmtDb(o.gain_db)}${o.mute ? ", muted" : ""}${o.phase_inverted ? ", phase 180°" : ""}`, guardGain(p, o));
+    if (!same([p.delay_ms, p.delay_bypass], [o.delay_ms, o.delay_bypass])) add(`${n}: delay ${o.delay_ms} ms`);
+    for (const k of ["hpf", "lpf"]) if (!same(p[k], o[k])) add(`${n}: ${k.toUpperCase()} ${o[k].enabled ? o[k].freq + " Hz " + o[k].type : "off"}`);
+    if (!same(p.limiter, o.limiter)) add(`${n}: limiter ${o.limiter.threshold_db} dB`);
+    if (!same(p.mix, o.mix)) add(`${n}: mixer ${Object.entries(o.mix).filter(([, v]) => v).map(([k, v]) => k + " " + v).join(", ") || "silent"}`);
+    o.eq.forEach((b, j) => { if (!same(b, p.eq[j])) add(`${n}: EQ band ${j + 1} → ${b.freq} Hz ${fmtDb(b.gain_db)} Q${b.q}${b.bypass ? " (off)" : ""}`); });
+  });
+  r.input_eq.forEach((b, j) => { if (!same(b, d.input_eq[j])) add(`Input EQ band ${j + 1} → ${b.freq} Hz ${fmtDb(b.gain_db)} Q${b.q}`); });
+  if (!same(d.noise_gate, r.noise_gate)) add(`Noise gate ${r.noise_gate.enabled ? r.noise_gate.threshold_db + " dB" : "off"}`);
+  if (d.source_atten !== r.source_atten) add(`Source attenuation ${r.source_atten}`);
+  return out;
+}
+
+// ---------------------------------------------------------------- editing
+const LINKED_FIELDS = /^outputs\.(\d+)\.(gain_db|mute|hpf|lpf|eq|limiter)(\.|$)/;
+function setEdit(path, value) {
+  setP(S.draft, path, value);
+  const m = S.linked && path.match(LINKED_FIELDS);
+  if (m) {
+    const i = +m[1], j = i ^ 1;
+    if (j < S.draft.outputs.length) setP(S.draft, path.replace(/^outputs\.\d+/, `outputs.${j}`), clone(value));
+  }
+  draftChanged();
+}
+function draftChanged() {
+  refresh();
+  if (S.auto) startCountdown();
+}
+
+function startCountdown() {
+  if (!S.device || !changes().length) { stopCountdown(); return; }
+  S.deadline = performance.now() + S.autoDelay * 1000;
+  tick();
+}
+function stopCountdown() { S.deadline = null; $("#countdown").innerHTML = ""; }
+function tick() {
+  if (S.deadline == null) return;
+  const left = (S.deadline - performance.now()) / 1000;
+  const ch = changes();
+  if (!ch.length) return stopCountdown();
+  if (ch.some(c => c.guard)) { stopCountdown(); return; }   // guarded changes always wait for Apply
+  if (left <= 0) {
+    if (S.dragging) { S.deadline = performance.now() + 600; requestAnimationFrame(tick); return; }
+    stopCountdown(); doApply(false); return;
+  }
+  $("#countdown").innerHTML = `Applying in ${left.toFixed(1)} s <button id="cdCancel">Cancel</button>`;
+  $("#cdCancel").onclick = stopCountdown;
+  requestAnimationFrame(tick);
+}
+
+async function doApply(manual) {
+  const ch = changes();
+  if (!ch.length || !S.device) return;
+  if (S.snap?.link.state === "closed") { toast("warn", "Not connected to the DSP. Connect first (Presets & more → Reconnect)."); return; }
+  const guarded = ch.filter(c => c.guard);
+  if (guarded.length) {
+    if (!manual) return;
+    const ok = await confirmDlg("Check before sending",
+      el("div", {}, el("p", {}, "These changes make something louder in a big step:"),
+        el("ul", {}, guarded.map(c => el("li", {}, `${c.text} (${c.guard})`))),
+        el("p", {}, `Plus ${ch.length - guarded.length} other change(s). Send all ${ch.length}?`)), "Send them");
+    if (!ok) return;
+  }
+  stopCountdown();
+  send({ type: "apply", target: S.draft, reason: manual ? "apply" : "auto-apply" });
+}
+
+// ---------------------------------------------------------------- generic bound controls
+// Every control carries data-path into the draft; refresh() syncs values and dirty marks.
+function bound(input, path, { invert = false, number = false, min, max, round } = {}) {
+  input.dataset.path = path;
+  if (invert) input.dataset.invert = "1";
+  const commit = () => {
+    let v;
+    if (input.type === "checkbox") v = invert ? !input.checked : input.checked;
+    else if (number || input.type === "number" || input.type === "range") {
+      v = parseFloat(input.value);
+      if (Number.isNaN(v)) { refresh(); return; }
+      if (min != null) v = Math.max(min, v);
+      if (max != null) v = Math.min(typeof max === "function" ? max() : max, v);
+      if (round != null) v = Math.round(v / round) * round;
+      v = +v.toFixed(2);
+    } else v = input.value;
+    setEdit(path, v);
+  };
+  input.addEventListener(input.type === "number" ? "change" : "input", commit);
+  if (input.type === "range") {
+    input.addEventListener("pointerdown", () => S.dragging = true);
+    input.addEventListener("pointerup", () => { S.dragging = false; });
+  }
+  return input;
+}
+const num = (path, o = {}) => bound(el("input", { type: "number", step: o.step ?? 1, min: o.min, max: o.maxAttr ?? o.max }), path, { ...o, number: true });
+const rng = (path, o = {}) => bound(el("input", { type: "range", step: o.step ?? 1, min: o.min, max: o.maxAttr ?? o.max }), path, { ...o, number: true });
+const chk = (path, o = {}) => bound(el("input", { type: "checkbox" }), path, o);
+const sel = (path, opts) => bound(el("select", {}, opts.map(x => el("option", { value: x }, x))), path);
+const field = (...kids) => el("span", { class: "field" }, ...kids);
+const gainMax = () => S.maxGain;
+
+function syncControls() {
+  if (!S.draft) return;
+  for (const c of document.querySelectorAll("[data-path]")) {
+    const r0 = ref(), v = getP(S.draft, c.dataset.path), dv = r0 ? getP(r0, c.dataset.path) : v;
+    if (c !== document.activeElement || c.type === "range" || c.type === "checkbox") {
+      if (c.type === "checkbox") c.checked = c.dataset.invert ? !v : !!v;
+      else if (c.type === "range") { if (!(S.dragging && c === document.activeElement)) c.value = v; }
+      else c.value = v;
+    }
+    if (c.type === "range") c.max = c.dataset.path.endsWith("gain_db") && !c.dataset.path.includes(".eq.") && !c.dataset.path.includes("input_eq") ? S.maxGain : c.max;
+    const f = c.closest(".field") || c;
+    f.classList.toggle("dirty", !same(v, dv));
+  }
+}
+
+function refresh() {
+  syncControls();
+  renderHeader();
+  if (S.tab === "eq") drawEq();
+  if (S.tab === "xover") drawXover();
+  for (const e of document.querySelectorAll("[data-live]")) e.textContent = LIVE[e.dataset.live]?.() ?? "";
+}
+const LIVE = {};
+
+// ---------------------------------------------------------------- header
+function setLinkPill(state, text) {
+  $("#dot").className = "dot " + (state === "ready" ? "ready" : ["connecting", "handshake", "reconnecting"].includes(state) ? "busy" : "");
+  $("#linkText").textContent = text;
+}
+function renderHeader() {
+  const s = S.snap;
+  if (!s) return;
+  setLinkPill(s.link.state, s.sim ? `${s.link.text} (SIMULATOR)` : s.link.text);
+  const dev = s.device?.device;
+  $("#devInfo").textContent = dev ? `fw ${dev.firmware}${s.voltage ? ` · ${s.voltage.toFixed(2)} V` : ""}` : "";
+  const pr = s.progress;
+  $("#busy").innerHTML = s.busy ? `${esc(s.busy)}${pr ? ` ${pr.done}/${pr.total} <span class="progress"><i style="width:${100 * pr.done / pr.total}%"></i></span> <span class="hint">${esc(pr.text)}</span>` : "…"}` : "";
+  const ch = changes(), guarded = ch.filter(c => c.guard);
+  const btn = $("#btnApply");
+  btn.textContent = S.device ? (ch.length ? `Apply (${ch.length})` : "Apply") : "Apply (offline)";
+  btn.disabled = !ch.length || !S.device;
+  btn.title = S.device ? ch.map(c => c.text).join("\n") : "Not connected to the DSP. Save your work to a file; in the car, connect and press Apply.";
+  $("#btnDiscard").disabled = !ch.length;
+  $("#btnSave").disabled = !S.draft;
+  renderMemPicker();
+  $("#fileInfo").textContent = S.fileName ? `${S.fileKind === "backup" ? "backup" : "tune"}: ${S.fileName}${fileDirty() ? " ●" : ""}` : "";
+  $("#fileInfo").title = fileDirty() ? "Unsaved changes to this file" : "";
+  $("#guardNote").textContent = S.auto && guarded.length ? `Needs Apply: ${guarded.map(c => c.text.split(":")[0] + " " + c.guard).join(", ")}` : "";
+  const muted = S.device?.master.mute;
+  const mb = $("#btnMute");
+  mb.textContent = muted ? "MUTED - unmute" : "MUTE ALL";
+  mb.classList.toggle("on", !!muted);
+  mb.disabled = !S.device;
+}
+
+// ---------------------------------------------------------------- frequency responses (for drawing only)
+const FREQS = Array.from({ length: 240 }, (_, i) => 20 * Math.pow(1000, i / 239));
+const BESSEL = { 2: [1, 3, 3], 4: [1, 10, 45, 105, 105], 6: [1, 21, 210, 1260, 4725, 10395, 10395], 8: [1, 36, 630, 6930, 51975, 270270, 945945, 2027025, 2027025] };
+const BESSEL_NORM = { 2: 1.36165, 4: 2.11391, 6: 2.70339, 8: 3.17961 };
+function cpoly(coef, re, im) { let r = 0, i = 0; for (const c of coef) { const nr = r * re - i * im + c, ni = r * im + i * re; r = nr; i = ni; } return Math.hypot(r, i); }
+function filterMag(f, fc, type, high) {
+  const fam = type.slice(0, 2), order = { 6: 1, 12: 2, 18: 3, 24: 4, 36: 6, 48: 8 }[+type.slice(2)];
+  const x = high ? fc / f : f / fc;
+  if (fam === "BW") return 1 / Math.sqrt(1 + Math.pow(x, 2 * order));
+  if (fam === "LR") return 1 / (1 + Math.pow(x, order));
+  const c = BESSEL[order], k = BESSEL_NORM[order];
+  // s = j*x*k (low-pass); high-pass via s -> 1/s, also normalised so -3 dB lands at fc
+  const im = high ? -k / (f / fc) : k * (f / fc);
+  return c[c.length - 1] / cpoly(c, 0, im);
+}
+function peakDb(f, b) {
+  if (b.bypass || !b.gain_db) return 0;
+  const A = Math.pow(10, b.gain_db / 40), x = f / b.freq, re = 1 - x * x;
+  return 20 * Math.log10(Math.hypot(re, x * A / b.q) / Math.hypot(re, x / (A * b.q)));
+}
+const eqCurve = bands => FREQS.map(f => bands.reduce((s, b) => s + peakDb(f, b), 0));
+function xoCurve(o) {
+  return FREQS.map(f => {
+    let m = 1;
+    if (o.hpf.enabled) m *= filterMag(f, o.hpf.freq, o.hpf.type, true);
+    if (o.lpf.enabled) m *= filterMag(f, o.lpf.freq, o.lpf.type, false);
+    return 20 * Math.log10(Math.max(m, 1e-6));
+  });
+}
+
+// ---------------------------------------------------------------- graph drawing
+const SVGNS = "http://www.w3.org/2000/svg";
+function sv(tag, attrs = {}) { const e = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; }
+function makeGraph(svg, ymin, ymax, ystep) {
+  const W = svg.clientWidth || 900, H = +svg.getAttribute("height"), L = 40, R = 10, T = 10, B = 22;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = "";
+  const g = {
+    W, H, L, R, T, B,
+    x: f => L + (Math.log10(f / 20) / 3) * (W - L - R),
+    f: x => 20 * Math.pow(1000, (x - L) / (W - L - R)),
+    y: d => T + (ymax - Math.max(ymin - 5, Math.min(ymax + 5, d))) / (ymax - ymin) * (H - T - B),
+    d: y => ymax - (y - T) / (H - T - B) * (ymax - ymin),
+  };
+  for (const f of [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000]) {
+    svg.append(sv("line", { x1: g.x(f), x2: g.x(f), y1: T, y2: H - B, class: "grid" }));
+    const t = sv("text", { x: g.x(f), y: H - 6, class: "axis", "text-anchor": "middle" }); t.textContent = f >= 1000 ? f / 1000 + "k" : f; svg.append(t);
+  }
+  for (let d = ymin; d <= ymax; d += ystep) {
+    svg.append(sv("line", { x1: L, x2: W - R, y1: g.y(d), y2: g.y(d), class: "grid", "stroke-opacity": d === 0 ? 1 : .5 }));
+    const t = sv("text", { x: L - 6, y: g.y(d) + 4, class: "axis", "text-anchor": "end" }); t.textContent = d; svg.append(t);
+  }
+  const clip = sv("clipPath", { id: svg.id + "clip" }); clip.append(sv("rect", { x: L, y: T, width: W - L - R, height: H - T - B })); svg.append(clip);
+  g.curve = (pts, attrs) => {
+    let pen = false;
+    const d = pts.map((v, i) => { if (!Number.isFinite(v)) { pen = false; return ""; } const s = `${pen ? "L" : "M"}${g.x(FREQS[i]).toFixed(1)},${g.y(v).toFixed(1)}`; pen = true; return s; }).join("");
+    svg.append(sv("path", { d, fill: "none", "clip-path": `url(#${svg.id}clip)`, "stroke-width": 2, ...attrs }));
+  };
+  return g;
+}
+
+// ---------------------------------------------------------------- tabs
+function setTab(t) {
+  S.tab = t;
+  for (const b of document.querySelectorAll("#tabs button")) b.classList.toggle("active", b.dataset.tab === t);
+  renderTab();
+}
+function renderTab() {
+  const main = $("#main");
+  main.innerHTML = "";
+  if (S.tab === "log") return main.append(renderLog());
+  if (!S.draft) return main.append(renderNoDevice());
+  if (!S.device)
+    main.append(el("div", { class: "banner" }, `Offline: editing ${S.fileName ? "“" + S.fileName + "”" : "a file"}. Save your work with Save… (Ctrl+S). In the car, connect and press Apply to write it to the DSP.`,
+      el("button", { onclick: () => send({ type: "connect" }) }, "Connect now")));
+  else if (S.snap && S.snap.link.state !== "ready" && S.snap.link.state !== "handshake")
+    main.append(el("div", { class: "banner" }, `${S.snap.link.text}. Your edits are kept as a draft and will be sent when you press Apply.`,
+      el("button", { onclick: () => send({ type: "connect" }) }, "Reconnect")));
+  main.append({ channels: renderChannels, eq: renderEq, xover: renderXover, align: renderAlign, mixer: renderMixer, more: renderMore }[S.tab]());
+  refresh();
+}
+
+function renderNoDevice() {
+  const s = S.snap, wrap = el("div");
+  const recent = el("div", { id: "recentFiles" }, el("p", { class: "hint" }, "Loading saved files…"));
+  wrap.append(el("div", { class: "card" }, el("h2", {}, "Work offline"),
+    el("p", {}, "Open a saved tune or one of the automatic backups, adjust it with every tab, and save it. In the car, connect and press Apply to write it to the DSP."),
+    recent,
+    el("p", {}, el("button", { onclick: openDialog }, "All saved files…"), " ", el("button", { onclick: () => $("#fileInput").click() }, "Open from this computer…"), " ",
+      el("button", { onclick: newTuneDialog }, "New tune from factory defaults…")),
+    el("p", { class: "hint" }, "“Ready-made” tunes ship with the tool. Factory defaults route the fronts from IN1/IN2. Check the Mixer tab matches how your head unit is wired before applying one.")));
+  const busy = s && ["connecting", "handshake", "reconnecting"].includes(s.link.state);
+  const conn = el("div", { class: "card" }, el("h2", {}, "DSP"));
+  if (s && !s.address && !s.sim)
+    conn.append(el("p", {}, "No DSP chosen yet. In the car (ignition on, phone app closed), scan for it: it shows up as “Car Music(BLE)”."),
+      el("button", { class: "primary", onclick: scanDialog }, "Scan for DSP"));
+  else
+    conn.append(el("p", {}, s ? `${s.link.text}${s.busy ? " · " + s.busy : ""}` : "Starting…"),
+      busy ? el("p", { class: "hint" }, "You can open a file meanwhile; it stays as your draft when the DSP connects.") : "",
+      el("button", { class: busy ? "" : "primary", onclick: () => send({ type: "connect" }) }, busy ? "Retry now" : "Connect"), " ",
+      el("button", { onclick: scanDialog }, "Choose a different device"));
+  wrap.append(conn);
+  send({ type: "list_files" });
+  return wrap;
+}
+
+// --- channels
+function renderChannels() {
+  const wrap = el("div");
+  const m = el("div", { class: "card" }, el("h2", {}, "Master"),
+    el("div", { class: "strip", style: "max-width:520px" },
+      el("div", { class: "row" }, el("span", {}, "Volume"), field(rng("master.gain_db", { min: -60, max: gainMax, maxAttr: S.maxGain, step: 0.5 }), num("master.gain_db", { min: -60, max: gainMax, step: 0.5 }), "dB")),
+      el("div", { class: "row" }, el("span", {}, "Mute"), field(chk("master.mute")))));
+  wrap.append(m);
+  const strips = el("div", { class: "strips" });
+  S.draft.outputs.forEach((o, i) => {
+    const name = el("input", { type: "text", class: "chname", value: chName(i), placeholder: "name this channel", title: "Click to rename this channel (e.g. Tweeter L)" });
+    name.addEventListener("change", () => setChannelName(i, name.value));
+    LIVE[`ms${i}`] = () => `${(S.draft.outputs[i].delay_ms * 0.343 * 100 / 2.54).toFixed(1)} in`;
+    strips.append(el("div", { class: "strip", style: `border-top: 3px solid ${color(i)}` },
+      el("div", { class: "row" }, el("b", {}, `CH${i + 1}`), name, el("span", { class: "hint", title: "Click the name to rename" }, "✎")),
+      el("div", { class: "row" }, el("span", {}, "Gain"), field(rng(`outputs.${i}.gain_db`, { min: -60, max: gainMax, maxAttr: S.maxGain, step: 0.5 }), num(`outputs.${i}.gain_db`, { min: -60, max: gainMax, step: 0.5 }))),
+      el("div", { class: "row" }, el("span", {}, "Mute"), field(chk(`outputs.${i}.mute`)), el("span", { style: "width:auto" }, "Phase 180°"), field(chk(`outputs.${i}.phase_inverted`))),
+      el("div", { class: "row" }, el("span", {}, "Delay"), field(num(`outputs.${i}.delay_ms`, { min: 0, max: 20, step: 0.01 }), "ms"), el("span", { class: "hint", "data-live": `ms${i}` })),
+      el("div", { class: "row hint" }, el("span", {}, "Filters"), el("span", { "data-live": `xo${i}` })),
+    ));
+    LIVE[`xo${i}`] = () => { const o = S.draft.outputs[i]; return `HP ${o.hpf.enabled ? o.hpf.freq + " " + o.hpf.type : "off"} · LP ${o.lpf.enabled ? o.lpf.freq + " " + o.lpf.type : "off"}`; };
+  });
+  wrap.append(el("div", { class: "card" }, el("h2", {}, "Outputs"), strips));
+  return wrap;
+}
+
+// --- EQ
+function eqBandsPath() { return S.eqCh === "in" ? "input_eq" : `outputs.${S.eqCh}.eq`; }
+function renderEq() {
+  const wrap = el("div", { class: "card" });
+  const chips = el("div", { class: "chips" });
+  S.draft.outputs.forEach((_, i) => chips.append(el("button", { class: S.eqCh === i ? "active" : "", onclick: () => { S.eqCh = i; S.selBand = null; renderTab(); } }, chLabel(i))));
+  chips.append(el("button", { class: S.eqCh === "in" ? "active" : "", onclick: () => { S.eqCh = "in"; S.selBand = null; renderTab(); } }, "Input (all channels)"));
+  wrap.append(el("h2", {}, "Parametric EQ - 31 bands"), chips);
+  const svg = sv("svg", { class: "graph", id: "eqsvg", height: 330 });
+  wrap.append(svg);
+  wrap.append(el("p", { class: "hint" }, "Drag a dot to change frequency and gain. Mouse wheel over the graph changes Q (width) of the selected band. Solid line: your draft. Dashed: what the DSP has now. Faint: overall response including crossover and input EQ."));
+  const p = eqBandsPath();
+  const tools = el("div", { class: "row", style: "display:flex;gap:8px;margin:8px 0" },
+    el("button", { onclick: () => { getP(S.draft, p).forEach((_, j) => setP(S.draft, `${p}.${j}.gain_db`, 0)); if (S.linked && S.eqCh !== "in") { const q = `outputs.${S.eqCh ^ 1}.eq`; getP(S.draft, q).forEach((_, j) => setP(S.draft, `${q}.${j}.gain_db`, 0)); } draftChanged(); } }, "Flatten (all gains 0)"),
+    el("button", { onclick: () => { setP(S.draft, p, clone(getP(S.device, p))); draftChanged(); } }, "Undo edits to this EQ"),
+    S.eqCh !== "in" ? el("button", { onclick: () => { setP(S.draft, `outputs.${S.eqCh ^ 1}.eq`, clone(getP(S.draft, p))); draftChanged(); } }, `Copy to ${chLabel(S.eqCh ^ 1)}`) : null);
+  wrap.append(tools);
+  const tbody = el("tbody");
+  getP(S.draft, p).forEach((_, j) => tbody.append(el("tr", { id: `band${j}`, onclick: () => { S.selBand = j; markSel(); drawEq(); } },
+    el("td", {}, j + 1),
+    el("td", {}, field(num(`${p}.${j}.freq`, { min: 20, max: 20000, step: 1, round: 1 }), "Hz")),
+    el("td", {}, field(rng(`${p}.${j}.gain_db`, { min: -15, max: 15, step: 0.1 }), num(`${p}.${j}.gain_db`, { min: -15, max: 15, step: 0.1 }), "dB")),
+    el("td", {}, field("Q", num(`${p}.${j}.q`, { min: 0.3, max: 15, step: 0.01 }))),
+    el("td", {}, field(chk(`${p}.${j}.bypass`, { invert: true }), "on")))));
+  const table = el("div", { class: "card" }, el("h2", {}, "Bands"),
+    el("div", { class: "eqtable" }, el("table", {}, el("thead", {}, el("tr", {}, ["Band", "Frequency", "Gain", "Width", ""].map(h => el("th", {}, h)))), tbody)));
+  const outer = el("div");
+  outer.append(wrap, renderAutoEq(), table);
+  requestAnimationFrame(() => { drawEq(); markSel(); });
+  svg.addEventListener("wheel", ev => {
+    if (S.selBand == null) return;
+    ev.preventDefault();
+    const path = `${eqBandsPath()}.${S.selBand}.q`, q = getP(S.draft, path);
+    setEdit(path, +Math.min(15, Math.max(0.3, q * (ev.deltaY < 0 ? 1.08 : 1 / 1.08))).toFixed(2));
+  }, { passive: false });
+  return outer;
+}
+function aeDefaults() { return { lo: 20, hi: 18000 }; }  // the channel's crossover limits the fit further
+function renderAutoEq() {
+  const ae = S.ae, o = ae.opt, here = ae.ch === S.eqCh;
+  if (!here) { ae.ch = S.eqCh; ae.result = ae.filters = ae.text = ae.name = null; Object.assign(o, aeDefaults()); }
+  const where = S.eqCh === "in" ? "the input EQ (all channels)" : chLabel(S.eqCh);
+  const card = el("div", { class: "card" }, el("h2", {}, "Auto-EQ from REW"));
+  const numIn = (k, attrs) => { const i = el("input", { type: "number", value: o[k], ...attrs }); i.onchange = () => { o[k] = +i.value; }; return i; };
+  const tsel = el("select", {}, el("option", { value: "house" }, "Car house curve"), el("option", { value: "flat" }, "Flat"), el("option", { value: "custom" }, "Custom (REW target file)…"));
+  tsel.value = o.target;
+  tsel.onchange = () => { o.target = tsel.value; if (o.target === "custom" && !o.custom_text) pickRew("target"); renderTab(); };
+  const sub = el("input", { type: "checkbox" }); sub.checked = o.subtract; sub.onchange = () => { o.subtract = sub.checked; };
+  const sm = el("select", {}, [3, 6, 12].map(v => el("option", { value: v }, `1/${v} octave`))); sm.value = o.smoothing; sm.onchange = () => { o.smoothing = +sm.value; };
+  card.append(
+    el("p", {}, `Measure ${where} on its own at the driver's seat (mute the other channels), then in REW use `,
+      el("b", {}, "File → Export → Export measurement as text"), `. Or let REW calculate the filters (EQ window, Generic equaliser, peaking filters) and use `,
+      el("b", {}, "Export filter settings as text"), "."),
+    el("div", { style: "display:flex;gap:8px;flex-wrap:wrap;margin:8px 0" },
+      el("button", { class: "primary", onclick: () => pickRew("measurement") }, "Auto-EQ a REW measurement…"),
+      el("button", { onclick: () => pickRew("filters") }, "Import REW filter settings…")));
+  const opts = el("div", { style: "display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 18px" },
+    el("label", {}, "Target ", tsel, o.target === "custom" && o.custom_name ? el("span", { class: "hint" }, " " + o.custom_name) : ""),
+    o.target === "house" ? el("label", {}, "Bass lift ", numIn("bass_db", { step: 0.5, min: 0, max: 12 }), " dB below ", numIn("bass_hz", { step: 10, min: 40, max: 300 }), " Hz") : el("span"),
+    o.target === "house" ? el("label", {}, "Treble tilt ", numIn("tilt", { step: 0.1, min: -2, max: 1 }), " dB/oct") : el("span"),
+    el("label", {}, "Fit from ", numIn("lo", { step: 1, min: 20, max: 20000 }), " to ", numIn("hi", { step: 1, min: 20, max: 20000 }), " Hz"),
+    el("label", {}, "Use up to ", numIn("max_bands", { step: 1, min: 1, max: 31 }), " bands"),
+    el("label", {}, "Max boost ", numIn("max_boost", { step: 0.5, min: 0, max: 6 }), " dB, max cut ", numIn("max_cut", { step: 1, min: 1, max: 15 }), " dB"),
+    el("label", {}, "Smoothing ", sm),
+    el("label", { title: "Tick if this channel's EQ (as currently on the DSP / in the opened file) was active while you measured. It's removed mathematically so the result replaces it. The crossover active while measuring is always accounted for." }, sub, " Measured with this EQ active"));
+  card.append(opts);
+  if (ae.text) card.append(el("p", {}, el("button", { onclick: () => runFit() }, ae.busy ? "Calculating…" : `Recalculate “${ae.name}”`)));
+  const r = ae.result;
+  if (r) {
+    card.append(el("div", { class: "banner", style: "border-color:var(--warn)" },
+      el("div", {}, el("b", {}, `${r.bands.length} filters for ${where}`), ` · error vs target ${r.rms_before} → ${r.rms_after} dB RMS over ${r.range[0]}–${r.range[1]} Hz${r.trimmed ? " (limited to where this speaker plays with its crossover)" : ""}. `,
+        el("span", { class: "hint" }, "Graph: grey = measured, green dashed = target, orange = predicted result, orange dotted = the new EQ.")),
+      el("button", { class: "primary", onclick: () => useBands(r.bands, `auto-EQ from “${ae.name}”`) }, "Use these filters"),
+      el("button", { onclick: () => { ae.result = null; renderTab(); } }, "Dismiss")));
+    card.append(bandList(r.bands));
+  }
+  if (ae.filters) {
+    card.append(el("div", { class: "banner" }, el("div", {}, el("b", {}, `${ae.filters.bands.length} filters from “${ae.filters.name}”`), " (orange dashed on the graph)"),
+      el("button", { class: "primary", onclick: () => useBands(ae.filters.bands, `REW filters “${ae.filters.name}”`) }, "Use these filters"),
+      el("button", { onclick: () => { ae.filters = null; renderTab(); } }, "Dismiss")));
+    card.append(bandList(ae.filters.bands));
+  }
+  card.append(el("p", { class: "hint" }, "Filters only go into your draft; nothing reaches the DSP until you press Apply. With Link L/R on, auto-EQ still fills only this channel, because each side needs its own measurement."));
+  return card;
+}
+const GENRE_COLORS = { Rock: "--c-sub", Rap: "--c-mb", Pop: "--c-tw", Acoustic: "--c-mid" };
+async function genreDialog() {
+  const s = S.snap, pres = S.device?.presets;
+  if (!s?.genres || !pres) return;
+  if (changes().length) { toast("warn", "Apply or discard your unsent changes first."); return; }
+  const svg = sv("svg", { class: "graph", id: "genresvg", height: 220 });
+  const rows = s.genre_plan.map(([mem, g]) => el("li", {},
+    el("b", { style: `color:var(${GENRE_COLORS[g] || "--accent"})` }, g), ` → memory ${mem}`,
+    el("span", { class: "muted" }, ` (now “${pres.names[mem + 1] ?? ""}”)`),
+    el("span", { class: "hint" }, ` · channel gains −${s.genres[g].trim} dB`)));
+  const body = el("div", {},
+    el("p", {}, "Each preset is memory 1's tuning plus a gentle tone curve on the input EQ. Your crossovers, delays, per-channel EQ and gains are kept. All channel gains are lowered by the curve's largest boost, so it changes the tone without making anything louder."),
+    svg, el("ul", {}, rows),
+    el("p", { class: "hint" }, "Each memory's current contents are backed up first (Documents\\SixTen\\backups). Your live settings are put back afterwards. It takes a minute or two."));
+  setTimeout(() => {
+    const gr = makeGraph(svg, -6, 9, 3);
+    for (const [, g] of s.genre_plan) {
+      const f = s.genres[g].filters.map(([freq, gain_db, q]) => ({ freq, gain_db, q }));
+      gr.curve(eqCurve(f), { stroke: `var(${GENRE_COLORS[g] || "--accent"})`, "stroke-width": 2.5 });
+    }
+  }, 30);
+  if (await confirmDlg("Create genre presets", body, "Create them")) send({ type: "genre_presets" });
+}
+function bandList(bands) {
+  return el("div", { class: "hint", style: "columns: 3 220px; margin: 6px 0" }, bands.map((b, i) => el("div", {}, `${i + 1}. ${b.freq} Hz ${fmtDb(b.gain_db)} Q${b.q}`)));
+}
+function pickRew(what) {
+  S.ae.pick = what;
+  $("#rewInput").click();
+}
+function runFit() {
+  const ae = S.ae, o = ae.opt;
+  if (!ae.text) return;
+  const r0 = ref(), path = eqBandsPath();
+  const active = o.subtract && r0 ? getP(r0, path) : [];
+  // crossover active while measuring (what the DSP has) and the one the EQ will be used with (draft)
+  const xo = st => (S.eqCh === "in" || !st) ? null : { hpf: st.outputs[S.eqCh].hpf, lpf: st.outputs[S.eqCh].lpf };
+  ae.busy = true; renderTab();
+  send({ type: "autoeq_fit", ch: ae.ch, name: ae.name, text: ae.text, subtract: active, xo_ref: xo(r0), xo_new: xo(S.draft),
+    options: { lo: o.lo, hi: o.hi, max_bands: o.max_bands, max_boost: o.max_boost, max_cut: o.max_cut, smoothing: o.smoothing,
+      target: { kind: o.target, bass_db: o.bass_db, bass_hz: o.bass_hz, tilt: o.tilt, custom_text: o.custom_text } } });
+}
+function useBands(bands, what) {
+  const path = eqBandsPath();
+  const full = bands.map(b => ({ freq: b.freq, gain_db: b.gain_db, q: b.q }));
+  for (let i = full.length; i < 31; i++) full.push({ freq: DEF_FREQS[i], gain_db: 0, q: 4.32 });
+  setP(S.draft, path, full);   // not mirrored to the L/R partner on purpose
+  S.ae.result = S.ae.filters = null;
+  renderTab(); draftChanged();
+  toast("info", `${what} put into the draft for ${S.eqCh === "in" ? "the input EQ" : chLabel(S.eqCh)}. Review, then Apply.`);
+}
+$("#rewInput").addEventListener("change", async ev => {
+  const f = ev.target.files[0]; ev.target.value = "";
+  if (!f) return;
+  const text = await f.text(), ae = S.ae;
+  if (ae.pick === "measurement") { ae.text = text; ae.name = f.name; runFit(); }
+  else if (ae.pick === "filters") send({ type: "rew_filters", ch: ae.ch, name: f.name, text });
+  else if (ae.pick === "target") { ae.opt.custom_text = text; ae.opt.custom_name = f.name; renderTab(); }
+});
+
+function markSel() { for (const r of document.querySelectorAll(".eqtable tr")) r.classList.toggle("sel", r.id === `band${S.selBand}`); }
+function drawEq() {
+  const svg = $("#eqsvg");
+  if (!svg || !S.draft) return;
+  const g = makeGraph(svg, -18, 18, 6), p = eqBandsPath();
+  const bands = getP(S.draft, p), devBands = getP(S.device, p);
+  const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
+  if (S.eqCh !== "in") {
+    const o = S.draft.outputs[S.eqCh], xo = xoCurve(o), ein = eqCurve(S.draft.input_eq), ech = eqCurve(bands);
+    g.curve(FREQS.map((_, i) => xo[i] + ein[i] + ech[i]), { stroke: color(S.eqCh), "stroke-opacity": .35, "stroke-width": 6 });
+  }
+  if (!same(bands, devBands)) g.curve(eqCurve(devBands), { stroke: "var(--muted)", "stroke-dasharray": "5 4" });
+  g.curve(eqCurve(bands), { stroke: accent, "stroke-width": 2.5 });
+  const ae = S.ae.ch === S.eqCh ? S.ae : null;
+  if (ae?.result) {
+    const c = ae.result.curves, seg = a => a.map(v => v ?? NaN);
+    g.curve(seg(c.measured), { stroke: "var(--muted)", "stroke-width": 1.5 });
+    g.curve(seg(c.target), { stroke: "var(--ok)", "stroke-dasharray": "8 5", "stroke-width": 2 });
+    g.curve(seg(c.predicted), { stroke: "var(--warn)", "stroke-width": 2.5 });
+    g.curve(eqCurve(ae.result.bands.map(b => ({ ...b, bypass: false }))), { stroke: "var(--warn)", "stroke-dasharray": "2 4", "stroke-width": 1.5 });
+  }
+  if (ae?.filters) g.curve(eqCurve(ae.filters.bands.map(b => ({ ...b, bypass: false }))), { stroke: "var(--warn)", "stroke-width": 2.5, "stroke-dasharray": "6 3" });
+  bands.forEach((b, j) => {
+    const c = sv("circle", { cx: g.x(b.freq), cy: g.y(b.gain_db), r: j === S.selBand ? 8 : 5, class: "handle",
+      fill: b.bypass ? "transparent" : (j === S.selBand ? accent : "var(--panel)"), stroke: accent, "stroke-width": 2 });
+    const t = sv("title"); t.textContent = `Band ${j + 1}: ${b.freq} Hz ${fmtDb(b.gain_db)} Q${b.q}`; c.append(t);
+    c.addEventListener("pointerdown", ev => {
+      ev.preventDefault(); S.selBand = j; S.dragging = true; markSel();
+      document.getElementById(`band${j}`)?.scrollIntoView({ block: "nearest" });
+      const rect = svg.getBoundingClientRect(), sx = g.W / rect.width;
+      const move = e => {
+        const x = (e.clientX - rect.left) * sx, y = (e.clientY - rect.top) * sx;
+        const f = Math.round(Math.min(20000, Math.max(20, g.f(x))));
+        const d = +Math.min(15, Math.max(-15, g.d(y))).toFixed(1);
+        const path = `${eqBandsPath()}.${j}`;
+        setEdit(path, { ...getP(S.draft, path), freq: f, gain_db: d });
+      };
+      const up = () => { S.dragging = false; window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); if (S.auto) startCountdown(); };
+      window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
+    });
+    svg.append(c);
+  });
+}
+
+// --- crossovers
+function renderXover() {
+  const wrap = el("div");
+  const card = el("div", { class: "card" }, el("h2", {}, "Crossovers"));
+  card.append(sv("svg", { class: "graph", id: "xosvg", height: 300 }));
+  card.append(el("p", { class: "hint" }, "Each channel's high-pass × low-pass response (drawn from standard filter shapes, for guidance). Colours: tweeter, mid, midbass, rear, sub; right channels dashed. Linkwitz-Riley (LR) pairs with the same frequency sum flat."));
+  const tbody = el("tbody");
+  S.draft.outputs.forEach((o, i) => tbody.append(el("tr", {},
+    el("td", {}, el("span", { class: "swatch", style: `background:${color(i)}` }), chLabel(i)),
+    el("td", {}, field(chk(`outputs.${i}.hpf.enabled`), num(`outputs.${i}.hpf.freq`, { min: 20, max: 20000, round: 1 }), "Hz", sel(`outputs.${i}.hpf.type`, FILTERS))),
+    el("td", {}, field(chk(`outputs.${i}.lpf.enabled`), num(`outputs.${i}.lpf.freq`, { min: 20, max: 20000, round: 1 }), "Hz", sel(`outputs.${i}.lpf.type`, FILTERS))))));
+  card.append(el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "Channel"), el("th", {}, "High-pass (on · freq · type)"), el("th", {}, "Low-pass (on · freq · type)"))), tbody));
+  wrap.append(card);
+  requestAnimationFrame(drawXover);
+  return wrap;
+}
+function drawXover() {
+  const svg = $("#xosvg");
+  if (!svg || !S.draft) return;
+  const g = makeGraph(svg, -36, 6, 6);
+  S.draft.outputs.forEach((o, i) => g.curve(xoCurve(o), { stroke: color(i), "stroke-dasharray": i % 2 ? "6 4" : "none", "stroke-width": 2.2 }));
+}
+
+// --- time alignment
+function renderAlign() {
+  const n = S.draft.outputs.length;
+  const D = S.distances || { unit: "in", values: [] };
+  while (D.values.length < n) D.values.push(null);
+  S.distances = D;
+  const perM = { in: 39.3701, cm: 100 }[D.unit];
+  const card = el("div", { class: "card" }, el("h2", {}, "Time alignment (driver's seat)"),
+    el("p", {}, "Measure from the middle of your head (headrest centre, ear height) to the centre of each speaker. The farthest speaker gets 0 ms; nearer ones are delayed so all the sound arrives together (343 m/s)."));
+  const unit = el("select", {}, el("option", { value: "in" }, "inches"), el("option", { value: "cm" }, "cm"));
+  unit.value = D.unit;
+  unit.onchange = () => { const f = unit.value === "cm" ? 2.54 : 1 / 2.54; D.values = D.values.map(v => v == null ? v : +(v * f).toFixed(1)); D.unit = unit.value; saveConfig({ distances: D }); renderTab(); };
+  card.append(el("p", {}, "Distances in ", unit));
+  const calc = () => {
+    const m = D.values.map(v => (v > 0 ? v / perM : null));
+    const far = Math.max(...m.filter(v => v != null));
+    return m.map(v => v == null ? null : +((far - v) / 343 * 1000).toFixed(2));
+  };
+  const tbody = el("tbody");
+  for (let i = 0; i < n; i++) {
+    const d = el("input", { type: "number", step: 0.5, min: 0, value: D.values[i] ?? "" });
+    d.addEventListener("change", () => { D.values[i] = d.value === "" ? null : +d.value; saveConfig({ distances: D }); refresh(); });
+    LIVE[`calc${i}`] = () => { const c = calc()[i]; return c == null ? "-" : c.toFixed(2) + " ms"; };
+    tbody.append(el("tr", {}, el("td", {}, el("span", { class: "swatch", style: `background:${color(i)}` }), chLabel(i)), el("td", {}, d, " ", D.unit),
+      el("td", { "data-live": `calc${i}` }), el("td", {}, field(num(`outputs.${i}.delay_ms`, { min: 0, max: 20, step: 0.01 }), "ms"))));
+  }
+  card.append(el("table", {}, el("thead", {}, el("tr", {}, ["Channel", "Distance", "Calculated", "Delay in draft"].map(h => el("th", {}, h)))), tbody));
+  card.append(el("div", { style: "margin-top:12px;display:flex;gap:8px" },
+    el("button", { class: "primary", onclick: () => { calc().forEach((ms, i) => { if (ms != null) setP(S.draft, `outputs.${i}.delay_ms`, ms); }); draftChanged(); } }, "Use calculated delays"),
+    el("button", { onclick: () => { S.draft.outputs.forEach((_, i) => setP(S.draft, `outputs.${i}.delay_ms`, 0)); draftChanged(); } }, "All delays to 0")));
+  card.append(el("p", { class: "hint" }, "Tip: after aligning, play bass-heavy music and try the sub's Phase 180° on the Channels tab; keep whichever gives more bass at the driver's seat."));
+  return card;
+}
+
+// --- mixer
+function renderMixer() {
+  const card = el("div", { class: "card" }, el("h2", {}, "Input → output mixer (0-100)"));
+  const tbody = el("tbody");
+  S.draft.outputs.forEach((o, i) => tbody.append(el("tr", {}, el("td", {}, el("span", { class: "swatch", style: `background:${color(i)}` }), chLabel(i)),
+    Object.keys(o.mix).map(k => { const c = el("td", { class: "mixcell" + (o.mix[k] ? " on" : "") }, field(num(`outputs.${i}.mix.${k}`, { min: 0, max: 100, round: 1 }))); return c; }))));
+  card.append(el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "Output"), Object.keys(S.draft.outputs[0].mix).map(k =>
+    el("th", { title: k }, inName(k), inName(k) !== k.replace("_", " ") ? el("div", { class: "hint" }, k.replace("_", " ")) : null)))), tbody));
+  card.append(el("p", { class: "hint" }, "IN1-IN6 are the wired inputs; BT L/R is Bluetooth audio streamed to the DSP. Name the inputs under Presets & more → Names."));
+  return card;
+}
+
+// --- presets & more
+function setChannelName(i, v) { S.names[i] = v.trim() || `CH${i + 1}`; saveConfig({ channel_names: S.names }); renderHeader(); }
+function setInputName(i, v) { S.inNames[i] = v.trim() || INPUTS[i].replace("_", " "); saveConfig({ input_names: S.inNames }); }
+function renderNames() {
+  const card = el("div", { class: "card" }, el("h2", {}, "Names"),
+    el("p", { class: "hint" }, "Friendly names appear on every tab and are saved with your tunes. They're only labels: nothing is sent to the DSP."));
+  const grid = el("div", { style: "display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 18px" });
+  const n = S.draft ? S.draft.outputs.length : 10;
+  for (let i = 0; i < n; i++) {
+    const inp = el("input", { type: "text", value: chName(i), style: "flex:1" });
+    inp.addEventListener("change", () => setChannelName(i, inp.value));
+    grid.append(el("label", { style: "display:flex;gap:8px;align-items:center" }, el("span", { class: "swatch", style: `background:${color(i)}` }), el("b", { style: "width:42px" }, `CH${i + 1}`), inp));
+  }
+  const grid2 = el("div", { style: "display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 18px" });
+  INPUTS.forEach((k, i) => {
+    const inp = el("input", { type: "text", value: inName(k), style: "flex:1", placeholder: k });
+    inp.addEventListener("change", () => setInputName(i, inp.value));
+    grid2.append(el("label", { style: "display:flex;gap:8px;align-items:center" }, el("b", { style: "width:50px" }, k.replace("_", " ")), inp));
+  });
+  card.append(el("h3", { style: "font-size:13px;margin:6px 0" }, "Outputs"), grid, el("h3", { style: "font-size:13px;margin:14px 0 6px" }, "Inputs"), grid2);
+  return card;
+}
+function renderMore() {
+  const wrap = el("div");
+  wrap.append(renderNames());
+  const s = S.snap, pres = S.device?.presets;
+  const pc = el("div", { class: "card" }, el("h2", {}, "Memories (presets)"));
+  if (!pres) pc.append(el("p", { class: "hint" }, "Connect to the DSP to see, load and save its memories."));
+  else {
+    pc.append(el("p", { class: "hint" }, "Each memory stores gains, delays, crossovers, EQs and limiters. The mixer, master volume, noise gate and source level are shared by all memories. Saving backs up the memory's old contents first (Documents\\SixTen\\backups)."));
+    for (let slot = 2; slot <= 7; slot++) pc.append(el("div", { style: "display:flex;gap:10px;align-items:center;margin:4px 0" },
+      el("b", { style: "width:90px" }, `Memory ${slot - 1}`), el("span", { class: "muted", style: "width:170px" }, pres.names[slot] ?? ""),
+      el("span", { style: "width:80px" }, pres.current === slot ? el("span", { class: "pill" }, "current") : ""),
+      el("button", { onclick: async () => { if (await confirmDlg("Load memory?", `Memory ${slot - 1} (“${pres.names[slot] ?? ""}”) will replace the live settings on the DSP. Unsent edits in your draft will be thrown away.`, "Load")) { S.resetDraft = true; send({ type: "preset_load", slot }); } } }, "Load"),
+      el("button", { onclick: () => saveToMemory(slot) }, "Save here…")));
+    pc.append(el("p", { style: "display:flex;gap:8px;flex-wrap:wrap" },
+      el("button", { onclick: () => send({ type: "backup_memories" }) }, "Back up all 6 memories"),
+      el("button", { onclick: genreDialog }, "Create genre presets from memory 1…")));
+  }
+  wrap.append(pc);
+  wrap.append(el("div", { class: "card" }, el("h2", {}, "Noise gate · source · limiters"),
+    el("p", {}, field(chk("noise_gate.enabled"), "Noise gate at", num("noise_gate.threshold_db", { min: -120, max: -60 }), "dB")),
+    el("p", {}, field("Source attenuation", num("source_atten", { min: 0, max: 100, round: 1 }))),
+    el("table", {}, el("thead", {}, el("tr", {}, ["Channel", "Limiter threshold", "Attack", "Release"].map(h => el("th", {}, h)))),
+      el("tbody", {}, S.draft.outputs.map((_, i) => el("tr", {}, el("td", {}, chLabel(i)),
+        el("td", {}, field(num(`outputs.${i}.limiter.threshold_db`, { min: -60, max: 6, round: 1 }), "dB")),
+        el("td", {}, field(num(`outputs.${i}.limiter.attack_ms`, { min: 0, max: 200, step: 0.1 }), "ms")),
+        el("td", {}, field(num(`outputs.${i}.limiter.release_ms`, { min: 0, max: 990, round: 1 }), "ms"))))))));
+  wrap.append(renderPassword());
+  const gc = el("select", {}, [6, 3, 0, -3, -6].map(v => el("option", { value: v }, fmtDb(v))));
+  gc.value = S.maxGain; gc.onchange = () => { S.maxGain = +gc.value; saveUi(); renderTab(); };
+  const th = el("select", {}, el("option", { value: "dark" }, "Dark"), el("option", { value: "light" }, "Light"));
+  th.value = S.theme; th.onchange = () => { S.theme = th.value; applyTheme(); saveUi(); renderTab(); };
+  wrap.append(el("div", { class: "card" }, el("h2", {}, "Safety & app"),
+    el("p", {}, "Gain sliders can't go above ", gc, " (the DSP allows up to +6 dB)."),
+    el("p", {}, "Theme ", th),
+    el("p", {}, el("label", {}, (() => { const c = el("input", { type: "checkbox" }); c.checked = S.autoConnect; c.onchange = () => { S.autoConnect = c.checked; saveUi(); }; return c; })(),
+      " Try to connect to the DSP when the app starts (turn off to always start offline)")),
+    el("p", { style: "display:flex;gap:8px;flex-wrap:wrap" },
+      el("button", { onclick: () => send({ type: "read" }) }, "Re-read everything from DSP"),
+      el("button", { onclick: () => send({ type: "backup" }) }, "Save backup of DSP settings"),
+      el("button", { onclick: () => download(S.draft, "sixten-draft.json") }, "Save draft to file…"),
+      el("button", { onclick: () => $("#fileInput").click() }, "Load settings file into draft…")),
+    el("p", { style: "display:flex;gap:8px;flex-wrap:wrap" },
+      el("button", { onclick: () => send({ type: "connect" }) }, "Reconnect"),
+      el("button", { onclick: () => send({ type: "disconnect" }) }, "Disconnect"),
+      el("button", { onclick: scanDialog }, "Choose DSP…")),
+    el("p", { class: "hint" }, `DSP address ${s?.address || "(none)"} · link stats ${esc(JSON.stringify(s?.link.stats || {}))}`)));
+  wrap.append(el("div", { class: "card" }, el("h2", {}, "About"), aboutBody()));
+  return wrap;
+}
+function renderMemPicker() {
+  const sel = $("#memSlot"), pres = S.device?.presets;
+  const want = sel.value || String(pres?.current >= 2 ? pres.current : 2);
+  sel.innerHTML = "";
+  for (let slot = 2; slot <= 7; slot++) {
+    const nm = pres?.names?.[slot];
+    sel.append(el("option", { value: slot }, `Memory ${slot - 1}${nm && nm !== String(slot - 1) ? ": " + nm : ""}${pres?.current === slot ? " (current)" : ""}`));
+  }
+  sel.value = want;
+  const busy = !!S.snap?.busy;
+  sel.disabled = $("#btnMemSave").disabled = !S.device || busy;
+  $("#btnMemSave").title = S.device ? "" : "Connect to the DSP first";
+}
+async function saveToMemory(slot) {
+  if (!S.device) return;
+  slot = +slot;
+  const pres = S.device.presets, n = changes().length;
+  if (n) { toast("warn", `Apply your ${n} unsent change(s) first; a memory stores what the DSP is playing now.`); return; }
+  const old = pres.names?.[slot] ?? "";
+  const input = el("input", { type: "text", maxlength: 20, value: old && old !== String(slot - 1) ? old : (S.fileName && S.fileKind === "tune" ? S.fileName.slice(0, 20) : String(slot - 1)), style: "width:100%" });
+  const ok = await confirmDlg(`Save to memory ${slot - 1}?`, el("div", {},
+    el("p", {}, `This overwrites memory ${slot - 1}${old ? " (“" + old + "”)" : ""} with the settings the DSP is playing now. Its old contents are backed up first.`),
+    el("p", {}, "Name (up to 20 letters/numbers):"), input), "Save");
+  if (!ok) return;
+  send({ type: "preset_save", slot, name: input.value.trim() || String(slot - 1) });
+}
+function renderPassword() {
+  const card = el("div", { class: "card" }, el("h2", {}, "DSP password"),
+    el("p", { class: "hint" }, "The DSP doesn't enforce this password; only the vendor phone app asks for it. These apps never need it. After a factory reset it's usually 000000."));
+  if (!S.device || S.snap?.link.state !== "ready") { card.append(el("p", { class: "hint" }, "Connect to the DSP to see or change it.")); return card; }
+  const shown = S.password == null ? "••••••" : S.showPw ? S.password : "•".repeat(S.password.length || 6);
+  card.append(el("p", { style: "display:flex;gap:8px;align-items:center;flex-wrap:wrap" },
+    el("span", {}, "Current password: "), el("b", { style: "font-family:monospace;font-size:16px" }, shown),
+    el("button", { onclick: () => { S.showPw = !S.showPw; if (S.password == null) send({ type: "password_get" }); else renderTab(); } }, S.showPw ? "Hide" : "Show"),
+    el("button", { onclick: changePassword }, "Change…"),
+    el("button", { onclick: async () => { if (await confirmDlg("Reset password?", "Set the DSP password back to 000000?", "Reset")) send({ type: "password_set", new: "000000" }); } }, "Reset to 000000")));
+  return card;
+}
+async function changePassword() {
+  const a = el("input", { type: "password", maxlength: 6, style: "width:100%" }), b = el("input", { type: "password", maxlength: 6, style: "width:100%" });
+  const ok = await confirmDlg("Change DSP password", el("div", {}, el("p", {}, "New password (1-6 letters, digits or symbols):"), a, el("p", {}, "Repeat it:"), b,
+    el("p", { class: "hint" }, "The vendor phone app will ask for the new one. Write it down.")), "Change");
+  if (!ok) return;
+  if (a.value !== b.value) { toast("error", "The two entries don't match; nothing was changed."); return; }
+  if (!/^[!-~]{1,6}$/.test(a.value)) { toast("error", "Use 1-6 letters, digits or symbols (no spaces)."); return; }
+  send({ type: "password_set", new: a.value });
+}
+function aboutBody() {
+  const v = S.snap?.version || "";
+  return el("div", {},
+    el("p", {}, el("b", {}, `SixTen DSP Control ${v}`)),
+    el("p", {}, "Reliable control of the B2 Audio SixTen and Six Twelve car DSPs over Bluetooth LE: gains, delays, crossovers, EQ, mixer, memories, REW auto-EQ and offline tuning."),
+    el("p", {}, "Distributed with the permission of B2 Audio. This is not an official B2 Audio product and isn't supported by B2 Audio."),
+    el("p", {}, el("b", {}, "Use at your own risk. "), "This software is provided as is, without warranty of any kind. Wrong settings can damage speakers or amplifiers, or your hearing; start at low volume. See LICENSE.txt."),
+    el("p", { class: "hint" }, "Your files (backups, tunes, logs) are in Documents\\SixTen. Built with Python, Bleak, aiohttp, NumPy and SciPy; their licences are in the licenses folder next to the program."));
+}
+function showAbout() {
+  const d = $("#dlg");
+  $("#dlgTitle").textContent = "About";
+  $("#dlgBody").innerHTML = ""; $("#dlgBody").append(aboutBody());
+  $("#dlgActions").innerHTML = ""; $("#dlgActions").append(el("button", { class: "primary", onclick: () => d.close() }, "Close"));
+  d.showModal();
+}
+function saveUi() { saveConfig({ ui: { maxGain: S.maxGain, autoDelay: S.autoDelay, theme: S.theme, autoConnect: S.autoConnect } }); }
+function applyTheme() { document.documentElement.dataset.theme = S.theme; }
+
+function renderLog() {
+  const box = el("div", { class: "card" }, el("h2", {}, "Activity"),
+    el("div", { class: "log" }, S.logs.slice().reverse().map(l => el("div", { class: l.level }, `${l.t}  ${l.text}`))),
+    el("p", { class: "hint" }, "A full byte-level log of every session is saved in Documents\\SixTen\\logs."));
+  return box;
+}
+
+// ---------------------------------------------------------------- dialogs & toasts
+function toast(level, text) {
+  const t = el("div", { class: `toast ${level}`, onclick: () => t.remove() }, text);
+  $("#toasts").append(t);
+  setTimeout(() => t.remove(), level === "error" ? 15000 : 6000);
+}
+function confirmDlg(title, body, okText = "OK") {
+  return new Promise(res => {
+    const d = $("#dlg");
+    $("#dlgTitle").textContent = title;
+    $("#dlgBody").innerHTML = ""; $("#dlgBody").append(typeof body === "string" ? el("p", {}, body) : body);
+    const a = $("#dlgActions"); a.innerHTML = "";
+    a.append(el("button", { onclick: () => { d.close(); res(false); } }, "Cancel"), el("button", { class: "primary", onclick: () => { d.close(); res(true); } }, okText));
+    d.onclose = () => res(false);
+    d.showModal();
+  });
+}
+function scanDialog() {
+  const d = $("#dlg");
+  $("#dlgTitle").textContent = "Find your DSP";
+  $("#dlgBody").innerHTML = ""; $("#dlgBody").append(el("p", {}, "Scanning… (ignition on, phone app closed)"));
+  $("#dlgActions").innerHTML = ""; $("#dlgActions").append(el("button", { onclick: () => d.close() }, "Close"));
+  if (!d.open) d.showModal();
+  send({ type: "scan" });
+}
+function showScan(devs) {
+  const b = $("#dlgBody"); b.innerHTML = "";
+  if (!devs.length) b.append(el("p", {}, "Nothing found. Is Bluetooth on and the DSP powered?"));
+  b.append(el("table", {}, el("tbody", {}, devs.map(dv => el("tr", {}, el("td", {}, dv.name || "(no name)", dv.likely ? el("b", { style: "color:var(--ok)" }, "  ← probably your DSP") : null),
+    el("td", { class: "muted" }, dv.address), el("td", { class: "muted" }, `${dv.rssi} dBm`),
+    el("td", {}, el("button", { class: dv.likely ? "primary" : "", onclick: () => { $("#dlg").close(); send({ type: "connect", address: dv.address === "SIM" ? null : dv.address }); } }, "Connect")))))));
+  $("#dlgActions").innerHTML = "";
+  $("#dlgActions").append(el("button", { onclick: () => send({ type: "scan" }) }, "Scan again"), el("button", { onclick: () => $("#dlg").close() }, "Close"));
+}
+function download(obj, name) {
+  const a = el("a", { href: URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" })), download: name });
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+$("#fileInput").addEventListener("change", async ev => {
+  const f = ev.target.files[0]; ev.target.value = "";
+  if (!f) return;
+  try { openDoc(JSON.parse(await f.text()), f.name.replace(/\.json$/i, ""), "upload"); }
+  catch (e) { toast("error", `Couldn't load ${f.name}: ${e.message}`); }
+});
+
+// ---------------------------------------------------------------- files (work offline)
+function shapeProblem(j) {
+  if (!j || j.format !== "sixten-settings/1") return "not a SixTen settings file";
+  if (!Array.isArray(j.outputs)) return "no output channels in the file";
+  const n = S.device ? S.device.outputs.length : j.outputs.length;
+  if (S.device && j.outputs.length !== n) return `it has ${j.outputs.length} output channels, but this DSP has ${n}`;
+  if (![10, 12].includes(j.outputs.length)) return `${j.outputs.length} output channels isn't a SixTen (10) or Six Twelve (12)`;
+  if (j.outputs.some(o => !Array.isArray(o.eq) || o.eq.length !== 31) || !Array.isArray(j.input_eq) || j.input_eq.length !== 31) return "expected 31 EQ bands per channel";
+  return null;
+}
+async function openDoc(data, name, kind) {
+  const bad = shapeProblem(data);
+  if (bad) { toast("error", `Can't open “${name}”: ${bad}.`); return; }
+  if (S.draft && fileDirty() && !(await confirmDlg("Unsaved changes", `“${S.fileName}” has unsaved changes. Open “${name}” anyway and lose them?`, "Open anyway"))) return;
+  if ($("#dlg").open) $("#dlg").close();
+  if (S.device) S.draft = { ...clone(S.device), ...clone(core(data)) };
+  else { S.draft = clone(data); S.fileBase = clone(data); }
+  S.fileSaved = clone(core(data)); S.fileName = name; S.fileKind = kind;
+  if (Array.isArray(data.channel_names) && data.channel_names.length === S.draft.outputs.length) { S.names = data.channel_names.slice(); saveConfig({ channel_names: S.names }); }
+  if (Array.isArray(data.input_names) && data.input_names.length === INPUTS.length) { S.inNames = data.input_names.slice(); saveConfig({ input_names: S.inNames }); }
+  if (kind === "new") toast("warn", `${name} from factory defaults. The fronts take IN1/IN2 here; check the Mixer tab matches your wiring before applying it.`);
+  stopCountdown(); renderTab();
+  const n = S.device ? changes().length : 0;
+  toast("info", S.device ? `Opened “${name}”. ${n ? `${n} setting(s) differ from the DSP: review them, then press Apply.` : "It already matches the DSP."}` : `Opened “${name}” for offline editing.`);
+}
+function openDialog() {
+  const d = $("#dlg");
+  $("#dlgTitle").textContent = "Open settings";
+  $("#dlgBody").innerHTML = ""; $("#dlgBody").append(el("p", { class: "hint" }, "Loading…"));
+  $("#dlgActions").innerHTML = "";
+  $("#dlgActions").append(el("button", { onclick: newTuneDialog }, "New from factory defaults…"),
+    el("button", { onclick: () => $("#fileInput").click() }, "From this computer…"), el("button", { onclick: () => d.close() }, "Close"));
+  if (!d.open) d.showModal();
+  send({ type: "list_files" });
+}
+async function newTuneDialog() {
+  const models = S.snap?.models || [{ proid: 0xF135, name: "SixTen", outputs: 10 }];
+  const sel = el("select", { style: "width:100%" }, models.map(mm => el("option", { value: mm.proid }, `${mm.name} (${mm.outputs} outputs)`)));
+  if (S.device) sel.value = (models.find(mm => mm.outputs === S.device.outputs.length) || models[0]).proid;
+  const ok = await confirmDlg("New tune from factory defaults", el("div", {}, el("p", {}, "Which DSP is it for?"), sel), "Create");
+  if (ok) send({ type: "new_doc", proid: +sel.value });
+}
+function fileRows(files, limit) {
+  if (!files.length) return el("p", { class: "hint" }, "No saved tunes or backups yet. A backup is made automatically every time the GUI or CLI connects to the DSP.");
+  return el("table", {}, el("tbody", {}, files.slice(0, limit).map(f => el("tr", {},
+    el("td", {}, el("b", {}, f.name)), el("td", { class: "muted" }, KIND_LABEL[f.kind] || f.kind), el("td", { class: "muted" }, new Date(f.mtime * 1000).toLocaleString()),
+    el("td", {}, el("button", { onclick: () => send({ type: "open_file", kind: f.kind, name: f.name }) }, "Open"))))));
+}
+function showFiles(files) {
+  const r = $("#recentFiles");
+  if (r) { r.innerHTML = ""; r.append(fileRows(files, 6)); }
+  if ($("#dlg").open && $("#dlgTitle").textContent === "Open settings") {
+    const b = $("#dlgBody"); b.innerHTML = ""; b.append(el("div", { style: "max-height:50vh;overflow:auto" }, fileRows(files, 200)));
+  }
+}
+async function saveDoc(asNew) {
+  if (!S.draft) return;
+  let name = S.fileKind === "tune" && !asNew ? S.fileName : null;
+  if (!name) {
+    const input = el("input", { type: "text", value: S.fileName && S.fileKind === "tune" ? S.fileName : `SixTen tune ${new Date().toISOString().slice(0, 10)}`, style: "width:100%" });
+    const ok = await confirmDlg("Save tune as", el("div", {}, el("p", {}, "Name:"), input,
+      el("p", { class: "hint" }, "Saved in Documents\\SixTen\\tunes. Backups are never overwritten.")), "Save");
+    if (!ok) return;
+    name = input.value.trim();
+    if (!name) return;
+  }
+  send({ type: "save_file", name, data: { ...S.draft, channel_names: S.names, input_names: S.inNames } });
+}
+function onSaved(m) {
+  S.fileName = m.name; S.fileKind = "tune"; S.fileSaved = clone(core(S.draft));
+  if (!S.device) S.fileBase = clone(S.draft);
+  toast("ok", `Saved “${m.name}”.`);
+  renderHeader(); refresh();
+}
+
+// ---------------------------------------------------------------- wiring
+for (const b of document.querySelectorAll("#tabs button")) b.onclick = () => setTab(b.dataset.tab);
+$("#linked").onchange = e => S.linked = e.target.checked;
+$("#auto").onchange = e => { S.auto = e.target.checked; if (S.auto) startCountdown(); else stopCountdown(); renderHeader(); };
+$("#autoDelay").onchange = e => { S.autoDelay = +e.target.value; saveUi(); };
+$("#btnApply").onclick = () => doApply(true);
+$("#btnOpen").onclick = openDialog;
+$("#btnAbout").onclick = showAbout;
+$("#btnMemSave").onclick = () => saveToMemory($("#memSlot").value);
+$("#btnSave").onclick = () => saveDoc(false);
+$("#btnDiscard").onclick = async () => { if (await confirmDlg("Discard changes?", `Throw away ${changes().length} unsent change(s)?`, "Discard")) { S.draft = clone(ref()); stopCountdown(); renderTab(); } };
+$("#btnMute").onclick = () => {
+  if (!S.device) return;
+  const on = !S.device.master.mute;
+  stopCountdown();
+  S.draft.master.mute = on;
+  send({ type: "mute_all", on });
+};
+window.addEventListener("keydown", e => {
+  if (e.key === "Escape") stopCountdown();
+  if (e.key === "Enter" && e.ctrlKey) doApply(true);
+  if (e.key.toLowerCase() === "s" && e.ctrlKey) { e.preventDefault(); saveDoc(e.shiftKey); }
+});
+window.addEventListener("resize", () => { if (S.tab === "eq") drawEq(); if (S.tab === "xover") drawXover(); });
+window.addEventListener("beforeunload", e => { if ((S.device && changes().length) || fileDirty()) { e.preventDefault(); e.returnValue = ""; } });
+setTab("channels");
+connectWs();
+</script>
+</body>
+</html>

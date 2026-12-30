@@ -1,0 +1,70 @@
+AppType=StandardJava
+Build1=Default,sixten.tests
+Group=Default Group
+Library1=jcore
+Library2=json
+Library3=javaobject
+Module1=|relative|..\AppLog
+Module2=BleTransport
+Module3=|relative|..\DspDevice
+Module4=|relative|..\DspLink
+Module5=|relative|..\Edits
+Module12=|relative|..\EqMath
+Module6=|relative|..\FrameParser
+Module7=|relative|..\Model
+Module8=|relative|..\Proto
+Module9=|relative|..\SelfTest
+Module10=SimDsp
+Module11=SimTests
+Module13=|relative|..\Genres
+NumberOfFiles=0
+NumberOfLibraries=3
+NumberOfModules=13
+Version=10.3
+@EndOfDesignText@
+'SixTen logic tests - B4J console app. Runs the shared pure-logic self tests (the same ones
+'the phone runs from More > Run self tests) and the link/device tests against a simulated DSP.
+'
+'Build: B4JBuilder -task=Build   (from this folder)
+'Run:   java -jar Objects\SixTenTests.jar        (finds ..\Shared Files by itself; exit code 0 = all passed)
+#Region Project Attributes
+	#MergeLibraries: True
+#End Region
+
+Sub Process_Globals
+	Private ExitCode As Int
+End Sub
+
+Sub AppStart (Args() As String)
+	'the Shared Files folder: given as an argument, or found next to this project
+	Dim dir As String = File.Combine(File.DirApp, "../Shared Files")
+	If File.Exists(dir, "sample-fixture.json") = False Then dir = File.Combine(File.DirApp, "../../Shared Files")
+	If Args.Length > 0 Then dir = Args(0)
+	AppLog.EchoToLog = False
+	Log("Shared Files: " & dir)
+	Dim r As Map = SelfTest.RunAll(ReadOrEmpty(dir, "sample-fixture.json"), ReadOrEmpty(dir, "capture-readall.txt"), ReadOrEmpty(dir, "capture-expected.json"))
+	Log("=== pure-logic self tests ===")
+	For Each l As String In r.Get("lines").As(List)
+		Log(l)
+	Next
+	Dim failed As Int = r.Get("failed")
+	RunSim(failed)
+	StartMessageLoop
+End Sub
+
+Private Sub RunSim(PreviousFailures As Int)
+	Log("=== link/device tests against the simulated DSP ===")
+	Dim t As SimTests
+	t.Initialize
+	Wait For (t.Run) Complete (Ok As Boolean)
+	Log(t.Lines.Get(t.Lines.Size - 1))
+	Dim total As Int = PreviousFailures + t.Failed
+	If total = 0 Then Log("ALL TESTS PASSED") Else Log(total & " TEST(S) FAILED")
+	ExitCode = IIf(total = 0, 0, 1)
+	ExitApplication2(ExitCode)
+End Sub
+
+Private Sub ReadOrEmpty(Dir As String, Name As String) As String
+	If File.Exists(Dir, Name) = False Then Return ""
+	Return File.ReadString(Dir, Name)
+End Sub

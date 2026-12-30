@@ -1,0 +1,238 @@
+AppType=JavaFX
+Build1=Default,sixten.uiharness
+File1=capture-expected.json
+File2=capture-readall.txt
+File3=sample-fixture.json
+File4=rew-sample.txt
+FileGroup1=Default Group
+FileGroup2=Default Group
+FileGroup3=Default Group
+FileGroup4=Default Group
+Group=Default Group
+Library1=b4xpages
+Library2=javaobject
+Library3=jcore
+Library4=jfx
+Library5=json
+Library6=jxui
+Library7=xui views
+Module1=|relative|..\AppFiles
+Module2=|relative|..\AppLog
+Module3=|relative|..\B4XMainPage
+Module4=|relative|..\DspDevice
+Module5=|relative|..\DspLink
+Module6=|relative|..\Edits
+Module7=|relative|..\EqMath
+Module8=|relative|..\FrameParser
+Module9=|relative|..\GraphView
+Module10=|relative|..\Model
+Module11=|relative|..\Proto
+Module12=|relative|..\SelfTest
+Module13=|relative|..\B4J-Tests\BleTransport
+Module14=|relative|..\B4J-Tests\SimDsp
+Module15=|relative|..\Genres
+NumberOfFiles=4
+NumberOfLibraries=7
+NumberOfModules=15
+Version=10.3
+@EndOfDesignText@
+'SixTen UI harness (B4J desktop). Runs the SAME shared B4XPages UI as the phone app against
+'the simulated DSP (B4J-Tests\BleTransport + SimDsp, seeded with the sample settings plus a few
+'EQ bands), renders every tab at phone sizes and saves PNG screenshots to B4J-UI\shots\:
+'  <size>-<tab>.png        what the screen shows (header, tabs, visible part of the body)
+'  <size>-<tab>-full.png   the whole scrolling content of that tab
+'Sizes (dip = px here): portrait 412x915, landscape 915x412, small phone 360x740.
+'With the argument s12 the simulator is a Six Twelve (12 outputs, factory defaults plus a few
+'edits) and the files are named s12-<size>-<tab>.png.
+'
+'Build: B4JBuilder -task=Build   Run: java -jar Objects\SixTenUI.jar   (closes itself when done)
+#Region Project Attributes
+	#MainFormWidth: 412
+	#MainFormHeight: 915
+	#MergeLibraries: True
+#End Region
+
+Sub Process_Globals
+	Private fx As JFX
+	Private MainForm As Form
+	Private xui As XUI
+	Private ShotsDir As String
+	Private SixTwelve As Boolean
+	Private Prefix As String = ""
+End Sub
+
+Sub AppStart (Form1 As Form, Args() As String)
+	MainForm = Form1
+	For Each a As String In Args
+		If a = "s12" Then SixTwelve = True
+	Next
+	If SixTwelve Then Prefix = "s12-"
+	xui.SetDataFolder(IIf(SixTwelve, "SixTenUiHarness12", "SixTenUiHarness"))
+	PrepareData
+	ShotsDir = File.Combine(File.DirApp, "shots")
+	If File.Exists(File.DirApp, "SixTenUI.b4j") = False Then ShotsDir = File.Combine(File.DirApp, "../shots")
+	File.MakeDir(ShotsDir, "")
+	MainForm.SetFormStyle("UNDECORATED")
+	SetSize(412, 915)
+	MainForm.Show
+	Dim PagesManager As B4XPagesManager
+	PagesManager.Initialize(MainForm)
+	RunShots
+End Sub
+
+'A fresh data folder: the remembered DSP is the simulator, auto-connect on, a few distances.
+Private Sub PrepareData
+	Dim dir As String = xui.DefaultFolder
+	For Each sub1 As String In Array As String("backups", "exports")
+		If File.Exists(dir, sub1) Then
+			For Each f As String In File.ListFiles(File.Combine(dir, sub1))
+				File.Delete(File.Combine(dir, sub1), f)
+			Next
+		End If
+	Next
+	Dim settings As Map = CreateMap("device_id": "SIM", "device_name": "Car Music(BLE)", "auto_connect": True, "linked": True, _
+		"auto_apply": False, "auto_delay_ms": 2500, "dist_unit": "cm", "verbose_log": False)
+	If SixTwelve = False Then settings.Put("distances", Array(1.05, 1.35, 0.95, 1.3, 0.75, 1.15, 1.6, 1.75, 1.9, 1.9, -1, -1))
+	Dim gen As JSONGenerator
+	gen.Initialize(settings)
+	File.WriteString(dir, "settings.json", gen.ToPrettyString(2))
+	'the simulated DSP's settings: a sample tune plus some EQ so the curves show
+	Dim jp As JSONParser
+	jp.Initialize(File.ReadString(File.DirAssets, "sample-fixture.json"))
+	Dim s As DspState = Model.FromJson(jp.NextObject)
+	If SixTwelve Then
+		s = Model.FactoryDefaults(0xF137)
+		Dim o11 As DspOutput = s.Outputs.Get(10)
+		o11.GainDb = -3
+		Dim o12 As DspOutput = s.Outputs.Get(11)
+		o12.GainDb = -3
+	End If
+	SetBand(s, 4, 5, 63, -4, 2)
+	SetBand(s, 4, 12, 315, 3, 1.5)
+	SetBand(s, 4, 20, 2000, -2.5, 4.32)
+	SetBand(s, 5, 5, 63, -4, 2)
+	SetBand(s, 5, 12, 315, 3, 1.5)
+	SetBand(s, 0, 25, 6300, -3, 3)
+	Dim ib As EqBand = s.InputEq.Get(3)
+	ib.GainDb = 2
+	Dim gen2 As JSONGenerator
+	gen2.Initialize(Model.ToJson(s, Null, Null))
+	File.WriteString(dir, "sim-state.json", gen2.ToPrettyString(2))
+	Dim sys As JavaObject
+	sys.InitializeStatic("java.lang.System")
+	sys.RunMethod("setProperty", Array("sixten.simstate", File.Combine(dir, "sim-state.json")))
+End Sub
+
+Private Sub SetBand(S As DspState, Ch As Int, Band As Int, F As Int, G As Double, Q As Double)
+	Dim o As DspOutput = S.Outputs.Get(Ch)
+	Dim b As EqBand = o.Eq.Get(Band)
+	b.Freq = F
+	b.GainDb = G
+	b.Q = Q
+End Sub
+
+Private Sub SetSize(W As Int, H As Int)
+	MainForm.WindowWidth = W
+	MainForm.WindowHeight = H
+	MainForm.WindowLeft = 0
+	MainForm.WindowTop = 0
+End Sub
+
+Private Sub RunShots
+	Dim page As B4XMainPage = B4XPages.MainPage
+	Dim t0 As Long = DateTime.Now
+	Do While page.TestIsLoaded = False And DateTime.Now - t0 < 30000
+		Sleep(200)
+	Loop
+	Log("loaded: " & page.TestIsLoaded)
+	Sleep(500)
+	'a few unsent edits so the change count and the orange "dirty" outlines show
+	page.TestSetEdit("o2.gain", -6.5)
+	page.TestSetEdit("o4.hpf.freq", 60)
+	page.TestSetEdit("x6.2", 80)
+	page.TestSetEdit("o9.lim.thr", -6)
+	If SixTwelve Then page.TestSetEdit("o11.delay", 0.8)
+	page.TestSelectEq(4, 12)
+	Dim tabs() As String = Array As String("channels", "xover", "eq", "mixer", "memory", "align", "files", "settings", "more")
+	If SixTwelve Then tabs = Array As String("channels", "xover", "eq", "mixer", "align", "settings")
+	Dim sizes() As String = Array As String("portrait", "landscape", "small")
+	Dim ws() As Int = Array As Int(412, 915, 360)
+	Dim hs() As Int = Array As Int(915, 412, 740)
+	For si = 0 To sizes.Length - 1
+		SetSize(ws(si), hs(si))
+		Sleep(600)
+		For Each t As String In tabs
+			page.TestShowTab(t)
+			page.TestHideToast
+			Sleep(250)
+			Save(page.TestRootSnapshot, sizes(si) & "-" & t & ".png")
+			Save(page.TestContentSnapshot, sizes(si) & "-" & t & "-full.png")
+		Next
+		'extras: REW preview on the EQ tab, password shown
+		page.TestShowTab("eq")
+		page.TestRewPreview(File.ReadString(File.DirAssets, "rew-sample.txt"), "rew-sample.txt")
+		page.TestHideToast
+		Sleep(300)
+		Save(page.TestRootSnapshot, sizes(si) & "-eq-rew.png")
+		Save(page.TestContentSnapshot, sizes(si) & "-eq-rew-full.png")
+		If SixTwelve = False Or sizes(si) <> "small" Then
+			page.TestShowTab("memory")
+			page.TestGenreDialog
+			Sleep(500)
+			page.TestHideToast
+			Save(page.TestRootSnapshot, sizes(si) & "-genre-dialog.png")
+			page.TestCloseDialog
+			Sleep(300)
+		End If
+		page.TestShowTab("settings")
+		page.TestShowPassword
+		Sleep(400)
+		page.TestHideToast
+		Save(page.TestContentSnapshot, sizes(si) & "-settings-password-full.png")
+	Next
+	'end to end through the UI: Apply the edits to the simulator, then drag an EQ dot
+	page.TestShowTab("eq")
+	Log("changes before Apply: " & page.TestChangeCount)
+	Wait For (page.TestApplyAndDrag) Complete (R() As Int)
+	Log("changes after Apply: " & R(0) & ", after dragging CH5 band 13 to 400 Hz -5 dB (linked to CH6): " & R(1))
+	page.TestHideToast
+	Sleep(300)
+	Save(page.TestRootSnapshot, "small-eq-dragged.png")
+	page.TestShowTab("memory")
+	Wait For (page.TestGenreRun) Complete (G As String)
+	Log("genre presets through the UI: " & G)
+	page.TestHideToast
+	Sleep(300)
+	Save(page.TestRootSnapshot, "small-memory-after-genres.png")
+	Log("screenshots in " & ShotsDir)
+	ExitApplication
+End Sub
+
+Private Sub Save(Bmp As B4XBitmap, Name As String)
+	Dim out As OutputStream = File.OpenOutput(ShotsDir, Prefix & Name, False)
+	Bmp.WriteToStream(out, 100, "PNG")
+	out.Close
+End Sub
+
+'Template version: B4J-1.0
+#Region Delegates
+Sub MainForm_FocusChanged (HasFocus As Boolean)
+	B4XPages.Delegate.MainForm_FocusChanged(HasFocus)
+End Sub
+
+Sub MainForm_Resize (Width As Double, Height As Double)
+	B4XPages.Delegate.MainForm_Resize(Width, Height)
+End Sub
+
+Sub MainForm_Closed
+	B4XPages.Delegate.MainForm_Closed
+End Sub
+
+Sub MainForm_CloseRequest (EventData As Event)
+	B4XPages.Delegate.MainForm_CloseRequest(EventData)
+End Sub
+
+Public Sub MainForm_IconifiedChanged (Iconified As Boolean)
+	B4XPages.Delegate.MainForm_IconifiedChanged(Iconified)
+End Sub
+#End Region

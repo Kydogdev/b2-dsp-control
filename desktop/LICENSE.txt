@@ -1,0 +1,38 @@
+SixTen DSP Control
+Copyright (c) 2026 SixTen DSP Control contributors
+
+Distributed with the permission of B2 Audio. "B2 Audio" and "SixTen" are names of their
+respective owner. This software is not an official B2 Audio product and is not supported
+by B2 Audio.
+
+-------------------------------------------------------------------------------
+USE AT YOUR OWN RISK
+-------------------------------------------------------------------------------
+This software changes the settings of a car audio processor. Wrong settings (for example
+excessive gain, removing a tweeter's high-pass filter, or a missing subsonic filter) can
+damage speakers, amplifiers, or your hearing. Start at low volume, back up your settings
+before changing them (the program does this automatically on every connection), and check
+each change by ear before turning the volume up. You are solely responsible for how you
+use it.
+
+-------------------------------------------------------------------------------
+Licence (MIT)
+-------------------------------------------------------------------------------
+Permission is hereby granted, free of charge, to any person obtaining a copy of this
+software and associated documentation files (the "Software"), to deal in the Software
+without restriction, including without limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons
+to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE
+FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE, INCLUDING ANY DAMAGE TO VEHICLES, AUDIO EQUIPMENT OR HEARING.
+
+Third-party components bundled with the program keep their own licences; see the
+"licenses" folder next to the program.

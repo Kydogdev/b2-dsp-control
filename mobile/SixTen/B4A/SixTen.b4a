@@ -1,0 +1,126 @@
+﻿Build1=Default,com.kydogdev.sixten
+File1=capture-expected.json
+File2=capture-readall.txt
+File3=sample-fixture.json
+FileGroup1=Default Group
+FileGroup2=Default Group
+FileGroup3=Default Group
+Group=Default Group
+Library1=b4xpages
+Library2=ble2
+Library3=core
+Library4=javaobject
+Library5=json
+Library6=phone
+Library7=runtimepermissions
+Library8=xui
+Library9=xui views
+ManifestCode='This code will be applied to the manifest file during compilation.~\n~'You do not need to modify it in most cases.~\n~'See this link for for more information: https://www.b4x.com/forum/showthread.php?p=78136~\n~AddManifestText(~\n~<uses-sdk android:minSdkVersion="21" android:targetSdkVersion="33"/>~\n~<supports-screens android:largeScreens="true"~\n~    android:normalScreens="true"~\n~    android:smallScreens="true"~\n~    android:anyDensity="true"/>)~\n~SetApplicationAttribute(android:icon, "@drawable/icon")~\n~SetApplicationAttribute(android:label, "$LABEL$")~\n~CreateResourceFromFile(Macro, Themes.DarkTheme)~\n~'End of default text.~\n~~\n~'--- rotation: B4XPages needs the activity kept alive; Main resizes the page ---~\n~SetActivityAttribute(Main, android:configChanges, "orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden")~\n~~\n~'--- Bluetooth LE ---------------------------------------------------------------~\n~'Android 12+ (API 31): BLUETOOTH_SCAN + BLUETOOTH_CONNECT, requested at run time.~\n~'Android 11 and older: scanning needs ACCESS_FINE_LOCATION (and Location switched on).~\n~'BLE2 itself adds BLUETOOTH and BLUETOOTH_ADMIN.~\n~AddManifestText(<uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />)~\n~AddManifestText(<uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />)~\n~AddManifestText(<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="30" />)~\n~AddManifestText(<uses-feature android:name="android.hardware.bluetooth_le" android:required="true" />)~\n~~\n~'--- sharing exported settings files (Files tab) -----------------------------------~\n~AddApplicationText(~\n~<provider~\n~  android:name="androidx.core.content.FileProvider"~\n~  android:authorities="$PACKAGE$.provider"~\n~  android:exported="false"~\n~  android:grantUriPermissions="true">~\n~  <meta-data~\n~    android:name="android.support.FILE_PROVIDER_PATHS"~\n~    android:resource="@xml/provider_paths"/>~\n~</provider>~\n~)~\n~CreateResource(xml, provider_paths,~\n~   <paths><files-path name="shared" path="shared/" /></paths>~\n~)~\n~
+Module1=|relative|..\AppFiles
+Module10=|relative|..\Genres
+Module11=|relative|..\GraphView
+Module12=|relative|..\Model
+Module13=|relative|..\Proto
+Module14=|relative|..\SelfTest
+Module15=Starter
+Module2=|relative|..\AppLog
+Module3=|relative|..\B4XMainPage
+Module4=|relative|..\BleTransport
+Module5=|relative|..\DspDevice
+Module6=|relative|..\DspLink
+Module7=|relative|..\Edits
+Module8=|relative|..\EqMath
+Module9=|relative|..\FrameParser
+NumberOfFiles=3
+NumberOfLibraries=9
+NumberOfModules=15
+Version=13.1
+@EndOfDesignText@
+#Region  Project Attributes
+	#ApplicationLabel: SixTen
+	#VersionCode: 1
+	#VersionName: 0.1
+	'SupportedOrientations possible values: unspecified, landscape or portrait.
+	#SupportedOrientations: unspecified
+	#CanInstallToExternalStorage: False
+	#AdditionalJar: androidx.core:core
+#End Region
+
+#Region  Activity Attributes
+	#FullScreen: False
+	#IncludeTitle: False
+#End Region
+
+'SixTen DSP remote. All program code is in the shared modules (B4XMainPage and the others in
+'the parent folder); this module only hosts B4XPages.
+
+Sub Process_Globals
+	Public ActionBarHomeClicked As Boolean
+	Private LastW, LastH As Int
+End Sub
+
+Sub Globals
+
+End Sub
+
+Sub Activity_Create(FirstTime As Boolean)
+	Dim pm As B4XPagesManager
+	pm.Initialize(Activity)
+	LastW = Activity.Width
+	LastH = Activity.Height
+End Sub
+
+'Rotation: the manifest keeps the activity alive (configChanges), so the page is resized here
+'instead of being recreated. The draft, tab and scroll position survive.
+Private Sub Configuration_Changed
+	For i = 1 To 40 'wait until Android has laid the activity out at the new size
+		Sleep(50)
+		If Activity.Width <> LastW Or Activity.Height <> LastH Then Exit
+	Next
+	Sleep(50)
+	LastW = Activity.Width
+	LastH = Activity.Height
+	B4XPages.MainPage.HostResized(Activity.Width, Activity.Height)
+End Sub
+
+'Template version: B4A-1.0
+#Region Delegates
+
+Sub Activity_ActionBarHomeClick
+	ActionBarHomeClicked = True
+	B4XPages.Delegate.Activity_ActionBarHomeClick
+	ActionBarHomeClicked = False
+End Sub
+
+Sub Activity_KeyPress (KeyCode As Int) As Boolean
+	Return B4XPages.Delegate.Activity_KeyPress(KeyCode)
+End Sub
+
+Sub Activity_Resume
+	B4XPages.Delegate.Activity_Resume
+End Sub
+
+Sub Activity_Pause (UserClosed As Boolean)
+	B4XPages.Delegate.Activity_Pause
+End Sub
+
+Sub Activity_PermissionResult (Permission As String, Result As Boolean)
+	B4XPages.Delegate.Activity_PermissionResult(Permission, Result)
+End Sub
+
+Sub Create_Menu (Menu As Object)
+	B4XPages.Delegate.Create_Menu(Menu)
+End Sub
+
+#if Java
+public void onConfigurationChanged(android.content.res.Configuration newConfig) {
+	super.onConfigurationChanged(newConfig);
+	processBA.raiseEventFromUI(null, "configuration_changed");
+}
+
+public boolean _onCreateOptionsMenu(android.view.Menu menu) {
+	 processBA.raiseEvent(null, "create_menu", menu);
+	 return true;
+}
+#End If
+#End Region

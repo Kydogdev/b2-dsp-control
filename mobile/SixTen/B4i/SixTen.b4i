@@ -1,0 +1,75 @@
+Build1=Default,com.kydogdev.sixten
+File1=capture-expected.json
+File2=capture-readall.txt
+File3=sample-fixture.json
+FileGroup1=Default Group
+FileGroup2=Default Group
+FileGroup3=Default Group
+Group=Default Group
+Library1=b4xpages
+Library2=ible
+Library3=icore
+Library4=ijson
+Library5=iphone
+Library6=ixui
+Library7=xui views
+Module1=|relative|..\AppFiles
+Module2=|relative|..\AppLog
+Module3=|relative|..\B4XMainPage
+Module4=|relative|..\BleTransport
+Module5=|relative|..\DspDevice
+Module6=|relative|..\DspLink
+Module7=|relative|..\Edits
+Module8=|relative|..\EqMath
+Module9=|relative|..\FrameParser
+Module10=|relative|..\GraphView
+Module11=|relative|..\Model
+Module12=|relative|..\Proto
+Module13=|relative|..\SelfTest
+Module14=|relative|..\Genres
+NumberOfFiles=3
+NumberOfModules=14
+NumberOfLibraries=7
+Version=8.9
+@EndOfDesignText@
+#Region  Project Attributes
+	#ApplicationLabel: SixTen
+	#Version: 0.1.0
+	'Orientation possible values: Portrait, LandscapeLeft, LandscapeRight and PortraitUpsideDown
+	#iPhoneOrientations: Portrait, LandscapeLeft, LandscapeRight
+	#iPadOrientations: Portrait, LandscapeLeft, LandscapeRight, PortraitUpsideDown
+	#Target: iPhone, iPad
+	#ATSEnabled: True
+	#MinVersion: 13
+	'Bluetooth usage strings (iOS refuses Bluetooth without them):
+	#PlistExtra: <key>NSBluetoothAlwaysUsageDescription</key><string>SixTen uses Bluetooth to control your car DSP.</string>
+	#PlistExtra: <key>NSBluetoothPeripheralUsageDescription</key><string>SixTen uses Bluetooth to control your car DSP.</string>
+	'Lets the Files app show this app's Documents folder (backups and exports):
+	#PlistExtra: <key>UIFileSharingEnabled</key><true/>
+	#PlistExtra: <key>LSSupportsOpeningDocumentsInPlace</key><true/>
+#End Region
+
+'SixTen DSP remote. All program code is in the shared modules (B4XMainPage and the others in
+'the parent folder); this module only hosts B4XPages.
+
+Sub Process_Globals
+	Public App As Application
+	Public NavControl As NavigationController
+End Sub
+
+Private Sub Application_Start (Nav As NavigationController)
+	NavControl = Nav
+	Dim PagesManager As B4XPagesManager
+	PagesManager.Initialize(NavControl)
+End Sub
+
+'Template version: B4i-1.0
+#Region Delegates
+Private Sub Application_Background
+	B4XPages.Delegate.Activity_Pause
+End Sub
+
+Private Sub Application_Foreground
+	B4XPages.Delegate.Activity_Resume
+End Sub
+#End Region

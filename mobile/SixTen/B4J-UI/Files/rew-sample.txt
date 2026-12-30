@@ -1,0 +1,15 @@
+Filter Settings file
+
+Room EQ V5.31
+Dated: Oct 8, 2026 1:23:45 AM
+
+Notes:
+
+Equaliser: Generic
+Average 1
+Filter  1: ON  PK       Fc   63.70 Hz  Gain  -6.40 dB  Q  4.360
+Filter  2: ON  PK       Fc   1.25 kHz  Gain   2.00 dB  Q  1.000
+Filter  3: ON  LS       Fc   100.0 Hz  Gain   3.00 dB
+Filter  4: OFF None
+Filter  5: ON  PK       Fc   25000 Hz  Gain -20.00 dB  Q  20.00
+Filter  6: ON  PK       Fc   250,5 Hz  Gain  -3,0 dB  Q  2,5
